@@ -50,7 +50,7 @@
   font-size: 1.4rem;
   padding: 0.3rem 1.2rem;
   border-radius: 99px;
-  margin-bottom: 0.5rem;
+  margin-bottom: 10px; /* UBAH: tadinya 0.5rem */
 }
 
 .photoGroup {
@@ -128,15 +128,15 @@
 }
 
 .kicker {
-  font-size: 20px;
+  font-size: 25px; /* UBAH: tadinya 20px */
   font-weight: 600;
 }
 
 .aboutCols {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 24px;
+  gap: 7px; /* UBAH: tadinya 16px */
+  margin-top: 10px; /* UBAH: tadinya 24px */
 }
 
 .aboutCols p {
@@ -145,10 +145,15 @@
   color: #a2a2a9;
 }
 
+.aboutCols p span {
+  color: #fff;
+  font-weight: 600;
+}
+
 .infoCard {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start; /* UBAH: tadinya space-between */
   align-items: flex-start;
   gap: 20px;
   height: 100%;
@@ -183,7 +188,6 @@
 .fact {
   background: #2a2a2e;
   border-radius: 18px;
-  padding: 16px;
 }
 
 .fact dt {
@@ -360,10 +364,10 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-content: center;
     justify-content: center;
-    gap: 24px;
+    gap: 30px; /* UBAH: tadinya 24px */
   }
 
-  .aboutWrap {
+    .aboutWrap {
     max-width: none;
   }
 
@@ -373,11 +377,12 @@
 
   .photoCol {
     align-self: stretch;
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 
   .photoCol .sosmed {
-    margin-top: 24px;
+    margin-top: 13px;
+    margin-bottom: 13px;
   }
 
   .photoCol .sosmed a {
@@ -385,7 +390,7 @@
   }
 
   .photoCol :global(.button) {
-    margin: 24px 0 0;
+    margin: auto 0 0;
   }
 }
 
@@ -394,7 +399,6 @@
     width: 4rem;
     height: 4rem;
     margin: 0.5rem;
-    
   }
 
   .aboutCard {
@@ -407,7 +411,7 @@
 
   .aboutCols {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 7px; /* UBAH: tadinya 16px */
   }
 
   .facts {
@@ -416,7 +420,7 @@
 }
 
 @media (max-width: 768px) {
-    .home {
+  .home {
     flex-direction: column-reverse;
     align-items: flex-start;
     margin-bottom: 7.5rem;
@@ -518,6 +522,15 @@
   margin-top: 0;
 }
 
+/* BARU: padding kartu bento desktop sesuai desain (bawaan MagicBento 37px 38px) */
+.aboutWrap :global(.magic-bento__cell):nth-child(1) :global(.magic-bento__content) {
+  padding: 33px;
+}
+
+.aboutWrap :global(.magic-bento__cell):nth-child(n + 2) :global(.magic-bento__content) {
+  padding: 25px;
+}
+
 .mHome {
   width: 100%;
   display: flex;
@@ -542,7 +555,7 @@
 }
 
 .mPhoto {
-  width: 176px;
+  width: 175px; /* UBAH: tadinya 176px */
   flex-shrink: 0;
 }
 
@@ -560,26 +573,26 @@
   background: var(--second-bg-color);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  padding: 12px;
+  padding: 13px; /* UBAH: tadinya 12px */
 }
 
 .mCard .infoCard {
-  gap: 8px;
+  gap: 10px; /* UBAH: tadinya 8px */
 }
 
 .mCard .infoLabel {
-  font-size: 12px;
+  font-size: 11px; /* UBAH: tadinya 12px */
 }
 
 .mCard .infoTitle {
-  font-size: 13px;
+  font-size: 14px; /* UBAH: tadinya 13px */
   font-weight: 600;
   line-height: 1.25;
 }
 
 .mCard .infoRole {
-  font-size: 11px;
-  margin-top: 4px;
+  font-size: 10px; /* UBAH: tadinya 11px */
+  margin-top: 3px; /* UBAH: tadinya 4px */
 }
 
 .mHome .openBadge {
@@ -611,8 +624,8 @@
 }
 
 .mAbout .aboutCols {
-  margin-top: 20px;
-  gap: 14px;
+  margin-top: 10px; /* UBAH: tadinya 20px */
+  gap: 7px; /* UBAH: tadinya 14px */
 }
 
 .mAbout .aboutCols p {
@@ -621,15 +634,14 @@
 
 .mAbout .aboutCols p span {
   color: #fff;
-  font-weight: 600;
 }
 
 .mActions {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
-  margin-top: 14px;
+  gap: 20px; /* UBAH: tadinya 14px */
+  margin-top: 6px; /* UBAH: tadinya 14px */
 }
 
 .mCv {

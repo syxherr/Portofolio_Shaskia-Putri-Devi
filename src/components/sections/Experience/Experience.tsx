@@ -20,11 +20,10 @@ const TIMELINE_DATA: TimelineItem[] = [
     title: 'Fullstack Developer Intern',
     org: 'Makers Institute',
     points: [
-      'Built reusable UI components with React, TypeScript, and MUI for a Point of Sale (POS), reducing duplicated code.',
-      'Collaborated with backend developers to integrate frontend features with existing REST APIs.',
-      'Synchronized local application data with data stored on the server.',
-      'Mapped and normalized data from multiple systems into a consistent frontend format, preventing mismatches and display errors during cross-system processing.',
-      'Debugged API integration issues using browser DevTools (Network tab, request/response inspection) to pinpoint root causes and resolve problems faster.',
+      'Collaborated with back-end developers to integrate frontend features with existing REST APIs using TanStack Query, handling loading, error, and caching state.',
+'Mapped and normalized data from multiple systems into a consistent frontend format, preventing mismatches and display errors during cross-system processing. ',
+'Diagnosed API integration issues (CSP, CORS, server responses) using browser DevTools to identify root causes.',
+'Built REST API endpoints with business logic.'
     ],
   },
   {

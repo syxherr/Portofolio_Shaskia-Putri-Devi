@@ -24,8 +24,6 @@ function useIsMobile(breakpoint = 768) {
   return isMobile;
 }
 
-// (TITLE dihapus)
-
 const WORKING = {
   label: "Working at",
   title: "Makers Institute",
@@ -195,10 +193,10 @@ export default function Home() {
                 imageSrc="/images/profile2.png"
                 altText="Shaskia"
                 captionText=""
-                containerWidth="176px"
-                containerHeight="220px"
-                imageWidth="176px"
-                imageHeight="220px"
+                containerWidth="175px"
+                containerHeight="176px"
+                imageWidth="175px"
+                imageHeight="176px"
                 rotateAmplitude={12}
                 scaleOnHover={1.03}
                 showMobileWarning={false}
@@ -224,15 +222,15 @@ export default function Home() {
             <IntroParagraphs />
 
             <div className={styles.mActions}>
+              <SocialLinks className={styles.sosmed} />
               <a
                 href="Shaskia Putri Devi_resume.pdf"
                 target="_blank"
                 download
-                className={styles.mCv}
+                className={`button type1 sr-left`}
               >
                 Download CV
               </a>
-              <SocialLinks className={styles.sosmed} />
             </div>
           </div>
         </div>
@@ -258,7 +256,7 @@ export default function Home() {
           textAutoHide={false}
           style={{
             gridAutoRows: "auto",
-            gridTemplateRows: "auto minmax(150px, 1fr)",
+            gridTemplateRows: "auto minmax(130px, 1fr)",
           }}
         />
       </div>
@@ -270,9 +268,9 @@ export default function Home() {
               imageSrc="/images/profile2.png"
               altText=" "
               captionText="scroll to check my work"
-              containerHeight="300px"
+              containerHeight="289px"
               containerWidth="300px"
-              imageHeight="300px"
+              imageHeight="289px"
               imageWidth="300px"
               rotateAmplitude={15}
               scaleOnHover={1.05}
