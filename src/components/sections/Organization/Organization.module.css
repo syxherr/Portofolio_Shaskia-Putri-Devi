@@ -2,7 +2,7 @@
 .organization {
   flex-direction: column;
   justify-content: center;
-  background: var(--bg-color);
+  background: transparent;
 }
 
 .organization h2 {

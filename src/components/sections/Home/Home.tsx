@@ -8,6 +8,8 @@ import { FaInstagram } from "react-icons/fa6";
 import { AiOutlineLinkedin } from "react-icons/ai";
 import { FaGithub } from "react-icons/fa";
 
+const RESUME_URL = "/Shaskia%20Putri%20Devi_resume.pdf";
+
 function useIsMobile(breakpoint = 768) {
   const query = `(max-width: ${breakpoint}px)`;
   const [isMobile, setIsMobile] = useState(
@@ -27,13 +29,13 @@ function useIsMobile(breakpoint = 768) {
 const WORKING = {
   label: "Working at",
   title: "Makers Institute",
-  role: "Fullstack Developer Intern",
+  role: "Full-Stack Developer Intern",
 };
 
 const INTERESTED = {
   label: "Interested in",
-  title: "Front-End or UI/UX",
-  role: "React · TypeScript · Figma",
+  title: "Full-Stack Developer",
+  role: "React · TypeScript · API",
 };
 
 function InfoCard({
@@ -63,7 +65,7 @@ function Kicker() {
       <TextType
         as="span"
         className={styles.textType}
-        text={["Front-End Developer", "UI/UX Designer"]}
+        text={["Full-Stack Developer"]}
         typingSpeed={125}
         pauseDuration={2500}
         showCursor
@@ -79,15 +81,15 @@ function IntroParagraphs() {
   return (
     <div className={styles.aboutCols}>
       <p>
-        Welcome to my portfolio! <span>Informatics Engineering</span> graduate
-        from <span>Universitas Teknologi Bandung</span> with experience building
-        web applications with <span>React</span>.
+        Informatics Engineering graduate from Universitas Teknologi Bandung with
+        experience building web applications on both the frontend and the backend.
+        Skilled in <span>React</span>, <span>TypeScript</span>, and <span>API
+        Development</span> with REST and gRPC.
       </p>
       <p>
-        I&apos;m passionate about <span>technology</span> and{" "}
-        <span>design</span>, and I&apos;m seeking a{" "}
-        <span>full-stack developer</span> role where I can work on real
-        problems and keep learning on the job.
+        Programming and design are my passion, and I want to turn that into my
+        career path. I&apos;m looking for a <span>Full-Stack Developer</span> role
+        where I can solve problems for users and keep learning.
       </p>
       <p>Feel free to scroll down and check out my work!</p>
     </div>
@@ -100,7 +102,7 @@ function SocialLinks({ className }: { className?: string }) {
       <p>Find Me On</p>
 
       <a
-        href="https://instagram.com/username"
+        href="https://instagram.com/shaskiapv"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Instagram"
@@ -159,7 +161,7 @@ function BandungTag({ small = false }: { small?: boolean }) {
       style={{
         background: "#302d2d86",
         color: "#eeecec",
-        fontWeight: "bold",
+        fontWeight: 400,
         fontSize: "1.3rem",
         fontFamily: "Inter, sans-serif",
         padding: small ? "6px 12px" : "12px 20px",
@@ -224,7 +226,7 @@ export default function Home() {
             <div className={styles.mActions}>
               <SocialLinks className={styles.sosmed} />
               <a
-                href="Shaskia Putri Devi_resume.pdf"
+                href={RESUME_URL}
                 target="_blank"
                 download
                 className={`button type1 sr-left`}
@@ -277,29 +279,7 @@ export default function Home() {
               showMobileWarning={false}
               showTooltip
               displayOverlayContent={true}
-              overlayContent={
-                <p
-                  style={{
-                    background: "#302d2d86",
-                    color: "#eeecec",
-                    fontWeight: "bold",
-                    fontSize: "1.3rem",
-                    fontFamily: "Inter, sans-serif",
-                    padding: "12px 20px",
-                    borderRadius: "10px",
-                    position: "absolute",
-                    top: "23px",
-                    left: "35px",
-                    width: "auto",
-                    margin: 0,
-                    whiteSpace: "nowrap",
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                  }}
-                >
-                  Bandung, ID
-                </p>
-              }
+              overlayContent={<BandungTag />}
             />
           </div>
         </div>
@@ -307,7 +287,7 @@ export default function Home() {
         <SocialLinks className={`${styles.sosmed} sr-bottom`} />
 
         <a
-          href="Shaskia Putri Devi_resume.pdf"
+          href={RESUME_URL}
           target="_blank"
           download
           className={`button type1 sr-left`}

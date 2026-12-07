@@ -2,8 +2,8 @@
 .home {
   width: 100%;
   padding-top: 2rem;
-  padding-bottom: 7rem;
-  background: var(--second-bg-color);
+  padding-bottom: 5rem;
+  background: transparent;
 }
 
 .progressBar {
@@ -361,7 +361,6 @@ css
 .dotBtn {
   width: 22px;
   height: 5px;
-  padding: 0;
   background: rgba(255, 255, 255, 0.15);
   border: none;
   border-radius: 99px;
@@ -494,7 +493,6 @@ css
   .filterRow {
     gap: 6px;
     margin-bottom: 1.5rem;
-    padding: 0 1rem;
   }
 
   .filterBtn {

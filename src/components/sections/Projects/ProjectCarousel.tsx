@@ -34,6 +34,38 @@ type Project = {
 };
 
 const projects: Project[] = [
+    {
+    project: "REST to gRPC Migration",
+    category: "Back-End",
+    role: "Back-End Developer",
+    roleColor: "teal",
+    projectType: "Internship",
+    projectTypeColor: "cyan",
+    status: null,
+    statusColor: null,
+    tagline: "Migrating existing REST endpoints to gRPC.",
+    desc: "Migrated REST endpoints to gRPC, defining the service and handlers and implementing request/response mapping logic in JavaScript. Built a pipeline to automate endpoint testing and tested every migrated endpoint against the original REST behavior.",
+    tech: ["gRPC", "REST", "JavaScript", "Protocol Buffers"],
+    img: "",
+    github: null,
+    link: null,
+  },
+  {
+    project: "POS Web Application",
+    category: "Front-End",
+    role: "Front-End Developer",
+    roleColor: "blue",
+    projectType: "Internship",
+    projectTypeColor: "cyan",
+    status: null,
+    statusColor: null,
+    tagline: "UI revamp for a point-of-sale web application.",
+    desc: "Revamped all pages of the assigned module following Figma designs, with reusable UI components and plan-based access control per subscription tier (Lite, Business, Enterprise). Raised API client test coverage from 3.7% to 99.7% by writing unit tests for all client files.",
+    tech: ["React", "TypeScript", "MUI"],
+    img: "",
+    github: null,
+    link: null,
+  },
   {
     project: "Task Management",
     category: "Front-End",

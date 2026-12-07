@@ -1,6 +1,6 @@
 .tools {
   padding-bottom: 100px;
-  background-color: var(--bg-color);
+  background: transparent;
 }
 
 .tools h2 {
