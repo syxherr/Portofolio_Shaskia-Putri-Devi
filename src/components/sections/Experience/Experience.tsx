@@ -16,13 +16,14 @@ const TIMELINE_DATA: TimelineItem[] = [
   {
     tag: 'Internship',
     date: 'Jul 2026 - Present',
-    title: 'Fullstack Developer Intern',
+    title: 'Full Stack Development Intern',
     org: 'Makers Institute',
     points: [
-      'Collaborated with back-end developers to integrate frontend features with existing REST APIs using TanStack Query, handling loading, error, and caching state.',
-      'Mapped and normalized data from multiple systems into a consistent frontend format, preventing mismatches and display errors during cross-system processing. ',
-      'Diagnosed API integration issues (CSP, CORS, server responses) using browser DevTools to identify root causes.',
-      'Built REST API endpoints with business logic.'
+      'Collaborated with backend developers to integrate frontend features with existing REST APIs using TanStack Query, including loading, error, and caching state.',
+      'Mapped and normalized data from multiple systems into one frontend format to avoid mismatches and display errors.',
+      'Diagnosed API integration issues (CSP, CORS, server responses) with browser DevTools.',
+      'Built REST endpoints and business logic.',
+      'Migrated REST endpoints to gRPC, implementing request/response mapping with JavaScript.',
     ],
   },
   {
@@ -87,18 +88,22 @@ export default function Experience() {
             <p className={styles.cardLabel}>College</p>
             <h3>Universitas Teknologi Bandung</h3>
             <p className={styles.degree}>
-              <span>Bachelor</span> of Computer Science
+              <span>Bachelor</span> of Informatics Engineering
             </p>
-            <p className={styles.date}>Sep 2021 - Nov 2025</p>
+            <p className={styles.date}>Sep 2021 - Aug 2025 | GPA 3.42/4.00</p>
             <p className={styles.thesis}>
               Thesis: <em>Pembangunan Aplikasi Finfix Untuk Pencatatan Keuangan Berbasis Android.</em>
+            </p>
+            <p className={styles.thesis}>
+              Relevant Courses: Web Development, Database, Algorithms, and Computer Networks.
             </p>
 
             <div className={styles.divider} />
 
             <p className={styles.cardLabel}>Organization</p>
-            <p className={styles.orgName}>Himpunan Mahasiswa Teknologi Informatika</p>
-            <p className={styles.orgRole}>KOMINFO, Creative Media staff</p>
+            <p className={styles.orgName}>Informatics Engineering Student Association (HIMATIF)</p>
+            <p className={styles.orgRole}>Creative Media Staff (KOMINFO)</p>
+            <p className={styles.date}>Mar 2024 - Jan 2025</p>
 
             <a
               href="Surat Keputusan.pdf"

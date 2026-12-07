@@ -10,6 +10,7 @@ import {
   FaCodeBranch,
   FaGithub,
   FaMicrosoft,
+  FaLinux,
 } from 'react-icons/fa';
 import {
   SiTypescript,
@@ -20,6 +21,7 @@ import {
   SiPostman,
   SiSwagger,
   SiTrello,
+  SiJira,
   SiObsstudio,
   SiNotion,
 } from 'react-icons/si';
@@ -34,12 +36,12 @@ import {
   LuSparkles,
   LuBrush,
   LuDatabase,
-  LuFlaskConical,
-  LuBookOpen,
-  LuPackage,
   LuLayoutDashboard,
   LuCodeXml,
   LuFilm,
+  LuNetwork,
+  LuWorkflow,
+  LuShieldCheck,
 } from 'react-icons/lu';
 import AnimatedList from '../../../ui/AnimatedList/AnimatedList';
 import styles from './Skills.module.css';
@@ -72,16 +74,17 @@ const GROUPS: Group[] = [
     items: [
       { name: 'Client-side routing', icon: LuRoute },
       { name: 'Server state management', icon: LuDatabase },
-      { name: 'REST API integration', icon: LuWebhook },
+      { name: 'API integration', icon: LuWebhook },
+      { name: 'API development (REST, gRPC)', icon: LuNetwork },
+      { name: 'State management', icon: LuDatabase },
     ],
   },
   {
     title: 'Development workflow',
     items: [
       { name: 'Version Control', icon: FaCodeBranch },
-      { name: 'API testing', icon: LuFlaskConical },
-      { name: 'API documentation', icon: LuBookOpen },
-      { name: 'Package management', icon: LuPackage },
+      { name: 'Testing (QA)', icon: LuShieldCheck },
+      { name: 'CI/CD pipeline', icon: LuWorkflow }
     ],
   },
   {
@@ -92,6 +95,7 @@ const GROUPS: Group[] = [
       { name: 'Technical documentation', icon: LuFileText },
     ],
   },
+  
 ];
 
 // Isi kotak kiri (AnimatedList). Deskripsi di bawah ini cuma contoh, silakan ubah.
@@ -111,6 +115,8 @@ const TOOLS = [
   { icon: <FaFigma size={23} />, title: 'Figma', description: 'UI/UX design' },
   { icon: <SiNotion size={23} />, title: 'Notion', description: 'Notes & docs' },
   { icon: <SiTrello size={23} />, title: 'Trello', description: 'Task tracking' },
+  { icon: <SiJira size={23} />, title: 'Jira', description: 'Task tracking' },
+  { icon: <FaLinux size={23} />, title: 'Linux', description: 'Operating system' },
   { icon: <FaMicrosoft size={23} />, title: 'Microsoft Office', description: 'Documents' },
   { icon: <SiObsstudio size={23} />, title: 'OBS Studio', description: 'Screen recording' },
   { icon: <LuFilm size={23} />, title: 'Premiere Pro', description: 'Video editing' },

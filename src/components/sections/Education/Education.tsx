@@ -13,14 +13,12 @@ type EducationItem = {
 const EDUCATION_DATA: EducationItem[] = [
   {
     tag: 'College',
-    date: 'Sep 2021 - Nov 2025',
+    date: 'Sep 2021 - Aug 2025',
     institution: 'Universitas Teknologi Bandung',
-    degree: <><span>Bachelor</span> of Computer Science (<span>S.Kom</span>)</>,
+    degree: <><span>Bachelor</span> of Informatics Engineering - GPA 3.42/4.00</>,
     items: [
       'Thesis Title: Pembangunan Aplikasi Finfix Untuk Pencatatan Keuangan Berbasis Android.',
-      'Soft Skill Courses: Personal Development, Professional Development, and Project Management.',
-      'Programming languages: Kotlin, HTML, CSS, Java, Python, C/C++.',
-      'Courses: Database, Web Development, Android Development, Cyber Security, Computer Networks, & Internet of Things (IoT).',
+      'Relevant Courses: Web Development, Database, Algorithms, and Computer Networks.',
     ],
     cert: { href: 'Surat Keputusan.pdf', label: 'Organization Doc' },
 
