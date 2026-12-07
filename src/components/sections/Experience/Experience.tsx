@@ -12,7 +12,6 @@ type TimelineItem = {
   cert?: { href: string; label: string };
 };
 
-// Urutan dari yang paling baru. Mau tambah item? Cukup tambah satu blok { ... } di sini.
 const TIMELINE_DATA: TimelineItem[] = [
   {
     tag: 'Internship',
@@ -21,9 +20,9 @@ const TIMELINE_DATA: TimelineItem[] = [
     org: 'Makers Institute',
     points: [
       'Collaborated with back-end developers to integrate frontend features with existing REST APIs using TanStack Query, handling loading, error, and caching state.',
-'Mapped and normalized data from multiple systems into a consistent frontend format, preventing mismatches and display errors during cross-system processing. ',
-'Diagnosed API integration issues (CSP, CORS, server responses) using browser DevTools to identify root causes.',
-'Built REST API endpoints with business logic.'
+      'Mapped and normalized data from multiple systems into a consistent frontend format, preventing mismatches and display errors during cross-system processing. ',
+      'Diagnosed API integration issues (CSP, CORS, server responses) using browser DevTools to identify root causes.',
+      'Built REST API endpoints with business logic.'
     ],
   },
   {
@@ -60,11 +59,11 @@ export default function Experience() {
   const [atEnd, setAtEnd] = useState(false);
 
   const { scrollYProgress } = useScroll({
-  target: timelineRef,
-  offset: ['start center', 'end end'],
-});
+    target: timelineRef,
+    offset: ['start center', 'end end'],
+  });
 
-useMotionValueEvent(scrollYProgress, 'change', (v) => setAtEnd(v > 0.60));
+  useMotionValueEvent(scrollYProgress, 'change', (v) => setAtEnd(v > 0.60));
   return (
     <section className={styles.experience} id="experience">
       <div className={styles.layout}>
@@ -72,13 +71,13 @@ useMotionValueEvent(scrollYProgress, 'change', (v) => setAtEnd(v > 0.60));
           <div className={`${styles.titleWrap} sr-top`}>
             <AnimatePresence mode="wait">
               <motion.h2
-  key={atEnd ? 'end' : 'start'}
-  className={`${styles.title} ${atEnd ? styles.titleEnd : ''}`}
-  initial={{ opacity: 0, y: -24 }}
-  animate={{ opacity: 1, y: 0 }}
-  exit={{ opacity: 0, y: 24 }}
-  transition={{ duration: 0.4 }}
->
+                key={atEnd ? 'end' : 'start'}
+                className={`${styles.title} ${atEnd ? styles.titleEnd : ''}`}
+                initial={{ opacity: 0, y: -24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 24 }}
+                transition={{ duration: 0.4 }}
+              >
                 {atEnd ? 'Learning by doing' : 'How I got here'}
               </motion.h2>
             </AnimatePresence>
@@ -92,23 +91,23 @@ useMotionValueEvent(scrollYProgress, 'change', (v) => setAtEnd(v > 0.60));
             </p>
             <p className={styles.date}>Sep 2021 - Nov 2025</p>
             <p className={styles.thesis}>
-  Thesis: <em>Pembangunan Aplikasi Finfix Untuk Pencatatan Keuangan Berbasis Android.</em>
-</p>
+              Thesis: <em>Pembangunan Aplikasi Finfix Untuk Pencatatan Keuangan Berbasis Android.</em>
+            </p>
 
-<div className={styles.divider} />
+            <div className={styles.divider} />
 
-<p className={styles.cardLabel}>Organization</p>
-<p className={styles.orgName}>Himpunan Mahasiswa Teknologi Informatika</p>
-<p className={styles.orgRole}>KOMINFO, Creative Media staff</p>
+            <p className={styles.cardLabel}>Organization</p>
+            <p className={styles.orgName}>Himpunan Mahasiswa Teknologi Informatika</p>
+            <p className={styles.orgRole}>KOMINFO, Creative Media staff</p>
 
-<a
-  href="Surat Keputusan.pdf"
-  target="_blank"
-  rel="noreferrer"
-  className={`${styles.certBtn} cursor-target`}
->
-  Organization Doc
-</a>
+            <a
+              href="Surat Keputusan.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className={`${styles.certBtn} cursor-target`}
+            >
+              Organization Doc
+            </a>
           </div>
         </aside>
 
