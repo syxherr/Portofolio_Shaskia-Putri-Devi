@@ -18,7 +18,6 @@ const TOC_ITEMS = [
   { label: '', children: NAV_ITEMS.map((n) => ({ value: n.id, label: n.label })) },
 ];
 
-// Refraksi (SVG filter) hanya untuk perangkat dengan mouse; di layar sentuh pakai tampilan frosted supaya scroll tetap ringan.
 const CAN_REFRACT = typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
 
 const SECTION_IDS = NAV_ITEMS.map((n) => n.id);
@@ -36,7 +35,6 @@ export function goTo(e: MouseEvent<HTMLAnchorElement> | null, href: string) {
   const target = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - margin));
   history.replaceState(null, '', href);
 
-  // Kalau user scroll sendiri di tengah animasi, animasinya berhenti.
   function cleanup() {
     window.removeEventListener('wheel', stop);
     window.removeEventListener('touchstart', stop);

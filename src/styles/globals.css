@@ -20,12 +20,12 @@
   --second-bg-color: #1d1d1f;
   --text-color: #FFF;
   --main-color: #a78bfa ;
-  --gutter: 12px; /* jarak kiri-kanan section, sama kaya px-3 punya Hafidz */
+  --gutter: 12px;
 }
 
 @media (min-width: 640px) {
   :root {
-    --gutter: 24px; /* sm:px-6 */
+    --gutter: 24px;
   }
 }
 
@@ -40,12 +40,10 @@ body {
   overflow-x: clip; 
 }
 
-/* Pembungkus section ala Hafidz: isi maks 1240px di tengah, background tetap full-width */
 section {
   min-height: 100vh;
   padding-block: 10rem;
   padding-inline: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter)));
-  /* Saat klik nav, berhenti sedikit di atas section supaya judul nggak ketutup navbar */
   scroll-margin-top: 50px;
 }
 
@@ -104,7 +102,6 @@ span {
   }
 }
 
-/* ============ Copyright ============ */
 .copyright {
   position: absolute;
   bottom: 0;
@@ -119,7 +116,6 @@ span {
   text-decoration: underline;
 }
 
-/* ============ Button with corner effect ============ */
 .button {
   position: relative;
   padding: 0.9em 1.5em;

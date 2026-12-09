@@ -86,9 +86,7 @@ export default function LiquidGlass({
 
 function supportsBackdropSvgFilter() {
   if (typeof navigator === 'undefined') return false;
-  // Refraksi cuma buat desktop: SVG filter di backdrop-filter dihitung ulang tiap frame scroll.
   if (!matchMedia('(pointer: fine)').matches) return false;
-  // userAgentData cuma ada di browser Chromium.
   return 'userAgentData' in navigator;
 }
 

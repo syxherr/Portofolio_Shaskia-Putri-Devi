@@ -1,13 +1,9 @@
 'use client';
 
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState, useRef, useId, type CSSProperties, type ReactNode, type RefObject } from 'react';
 import './GlassSurface.css';
-
 export type GlassSurfaceChannel = 'R' | 'G' | 'B';
-
 export type GlassSurfaceRenderer = 'auto' | 'svg' | 'webgl';
-
 export type GlassSurfaceBackdrop = HTMLImageElement | HTMLVideoElement | HTMLCanvasElement;
 
 interface GlassSettings {

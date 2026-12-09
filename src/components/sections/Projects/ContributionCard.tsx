@@ -4,7 +4,7 @@ import styles from "./ContributionCard.module.css";
 
 export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
 
-const OPACITY = [0, 0.3, 0.55, 0.8, 1]; // makin sibuk, makin pekat
+const OPACITY = [0, 0.3, 0.55, 0.8, 1];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const CELL = 14;
 
@@ -14,10 +14,10 @@ const dayLabel = (iso: string) => {
 };
 
 type Props = {
-  label: string;     // teks kecil di atas angka
-  linkLabel: string; // teks link kanan atas
+  label: string;
+  linkLabel: string;
   href: string;
-  days: Day[];       // urut dari yang terlama ke terbaru
+  days: Day[];
   total: number;
   weeks?: number;
 };
@@ -31,7 +31,6 @@ export default function ContributionCard({ label, linkLabel, href, days: allDays
   const days = useMemo(() => allDays.slice(-weeks * 7), [allDays, weeks]);
   const dayIndex = useMemo(() => new Map(days.map((d, i) => [d.date, i])), [days]);
 
-  // Satu kolom = satu minggu (Minggu → Sabtu), kolom pertama diisi kosong di depan
   const columns = useMemo(() => {
     if (!days.length) return [];
     const firstDow = new Date(days[0].date + "T00:00:00Z").getUTCDay();
@@ -49,7 +48,6 @@ export default function ContributionCard({ label, linkLabel, href, days: allDays
       if (!d) return;
       const m = MONTHS[Number(d.date.slice(5, 7)) - 1];
       if (m !== last) {
-        // Kalau label sebelumnya terlalu dekat (< 3 kolom), buang yang lama
         if (labels.length && i - labels[labels.length - 1].col < 3) labels.pop();
         labels.push({ col: i, label: m });
       }

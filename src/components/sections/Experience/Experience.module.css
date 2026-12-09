@@ -1,8 +1,7 @@
 
 .experience {
   background: transparent;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding: 3.5rem;
   
 }
 
@@ -33,7 +32,6 @@
 .left {
   position: sticky;
   top: 110px;
-  /* margin-bottom: 1rem; */
 }
 
 .kicker {
