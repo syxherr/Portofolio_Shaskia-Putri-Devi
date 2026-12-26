@@ -27,4 +27,7 @@ model Project {
   img              String
   github           String?
   link             String?
+    problemEn        String?
+  problemId        String?
+  screenshots      String[]
 }

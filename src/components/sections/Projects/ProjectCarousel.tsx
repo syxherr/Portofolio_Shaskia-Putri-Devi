@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import GitHubCard from "./GitHubCard";
+import Link from "next/link";
 import GitLabCalendar from "./GitLabCalendar";
 import { Autoplay, Navigation } from "swiper/modules";
 import type { Swiper as SwiperCore } from "swiper";
@@ -17,6 +18,7 @@ import styles from "./ProjectCarousel.module.css";
 import useScrollReveal from '../../../hooks/useScrollReveal';
 
 type Project = {
+  slug: string;
   project: string;
   category: string;
   role: string;
@@ -86,8 +88,10 @@ function CardContent({ p, progressRef }: CardContentProps) {
             </span>
           ))}
         </div>
-        {(p.github || (p.link && p.link.trim())) && (
           <div className={styles.btnRow}>
+            <Link href={`/projects/${p.slug}`} className={`${styles.btn} ${styles.btnOutline}`}>
+              Detail
+            </Link>
             {p.status === "On Progress" ? (
               <span
                 className={`${styles.btn} ${styles.btnDark} ${styles.btnDisabled}`}
@@ -137,7 +141,6 @@ function CardContent({ p, progressRef }: CardContentProps) {
               )
             )}
           </div>
-        )}
       </div>
 
       <div className={styles.progressBar}>
