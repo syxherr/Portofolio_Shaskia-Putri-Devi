@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Project {
+  id               Int      @id @default(autoincrement()) // nomor otomatis
+  slug             String   @unique // buat alamat /projects/nama-project
+  sortOrder        Int      // urutan di carousel
+  title            String
+  category         String
+  role             String
+  roleColor        String
+  projectType      String?  // tanda ? artinya boleh kosong
+  projectTypeColor String?
+  status           String?
+  statusColor      String?
+  taglineEn        String   // Inggris
+  taglineId        String?  // Indonesia, diisi nanti
+  descEn           String
+  descId           String?
+  tech             String[] // daftar teks
+  img              String
+  github           String?
+  link             String?
+}
