@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useRef } from "react";
+import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import GitHubCard from "./GitHubCard";
 import GitLabCalendar from "./GitLabCalendar";
@@ -32,138 +32,6 @@ type Project = {
   github: string | null;
   link: string | null;
 };
-
-const projects: Project[] = [
-    {
-    project: "REST to gRPC Migration",
-    category: "Back-End",
-    role: "Back-End Developer",
-    roleColor: "teal",
-    projectType: "Internship",
-    projectTypeColor: "cyan",
-    status: null,
-    statusColor: null,
-    tagline: "Migrating existing REST endpoints to gRPC.",
-    desc: "Migrated REST endpoints to gRPC, defining the service and handlers and implementing request/response mapping logic in JavaScript. Built a pipeline to automate endpoint testing and tested every migrated endpoint against the original REST behavior.",
-    tech: ["gRPC", "REST", "JavaScript", "Protocol Buffers"],
-    img: "",
-    github: null,
-    link: null,
-  },
-  {
-    project: "POS Web Application",
-    category: "Front-End",
-    role: "Front-End Developer",
-    roleColor: "blue",
-    projectType: "Internship",
-    projectTypeColor: "cyan",
-    status: null,
-    statusColor: null,
-    tagline: "UI revamp for a point-of-sale web application.",
-    desc: "Revamped all pages of the assigned module following Figma designs, with reusable UI components and plan-based access control per subscription tier (Lite, Business, Enterprise). Raised API client test coverage from 3.7% to 99.7% by writing unit tests for all client files.",
-    tech: ["React", "TypeScript", "MUI"],
-    img: "",
-    github: null,
-    link: null,
-  },
-  {
-    project: "Task Management",
-    category: "Front-End",
-    role: "Front-End Developer",
-    roleColor: "blue",
-    projectType: null,
-    projectTypeColor: null,
-    status: null,
-    statusColor: "onprogress",
-    tagline: "Task management with drag or drop like Kanban board.",
-    desc: "A personal task manager that helps you stay on top of your work. Organize tasks by priority, track progress across columns, star what matters most, and undo any mistake in one click.",
-    tech: ["React", "Redux", "Zustand", "TypeScript"],
-    img: "images/taskmanagement.png",
-    github: "https://github.com/syxherr/TaskManagement.git",
-    link: "https://task-management-ten-kohl.vercel.app/",
-  },
-  {
-    project: "Pokemon Arena",
-    category: "Front-End",
-    role: "Front-End Developer",
-    roleColor: "blue",
-    projectType: null,
-    projectTypeColor: null,
-    status: null,
-    statusColor: null,
-    tagline:
-      "A game where players compete using each Pokémon's abilities against each other.",
-    desc: "Who's stronger? PokéArena lets you settle that debate with real stats. Pick two Pokémon, watch them go head-to-head, and may the best stat win.",
-    tech: ["React", "Redux", "SWR", "TypeScript", "PokeApi"],
-    img: "images/Pokemon Arena.webp",
-    github: "https://github.com/syxherr/pokeArena.git",
-    link: "https://syxherr.github.io/pokeArena/",
-  },
-  {
-    project: "OXI Application",
-    category: "UI/UX",
-    role: "UI/UX",
-    roleColor: "pink",
-    projectType: "Freelance",
-    projectTypeColor: "orange",
-    status: null,
-    statusColor: null,
-    tagline: "Mobile UI/UX design for a motorcycle community app.",
-    desc: "Designed and prototyped the OXI mobile application for the OXI (Owner XMAX Indonesia) motorcycle community.",
-    tech: ["Figma"],
-    img: "images/oxi.webp",
-    github: null,
-    link: "https://www.figma.com/proto/v5sR9h0OXFq10wHMGOUhrZ/oxi_application?node-id=0-1&t=RRwWoEa2Mbak3qy0-1",
-  },
-  {
-    project: "Luxora Marketplace",
-    category: "UI/UX",
-    role: "UI/UX",
-    roleColor: "pink",
-    projectType: "Freelance",
-    projectTypeColor: "orange",
-    status: null,
-    statusColor: null,
-    tagline: "Marketplace Web Application UI/UX Design",
-    desc: "Designed the UI/UX, interactive prototypes, and user flows for a marketplace web application for both buyers and sellers.",
-    tech: ["Figma"],
-    img: "images/luxora.webp",
-    github: null,
-    link: "https://www.figma.com/proto/g7bvFWrFAOMGjH5hRpdLSA/Luxora?page-id=0%3A1&node-id=71-1515",
-  },
-  {
-    project: "Foodly",
-    category: "UI/UX",
-    role: "UI/UX",
-    roleColor: "pink",
-    projectType: "Personal Project",
-    projectTypeColor: "yellow",
-    status: null,
-    statusColor: "onprogress",
-    tagline: "Mobile UI/UX design for a food delivery app.",
-    desc: "Craving something? Foodly's got you. Browse restaurants, order your faves, and track your delivery — all in one. Designed with a focus on making the whole experience feel effortless and fun.",
-    tech: ["Figma"],
-    img: "images/foodly.webp",
-    github: null,
-    link: "https://www.figma.com/proto/MgPcOu5YzNY39NJ2AFowFR/Foodly?t=KGc187UGgSQ3ROe5-1",
-  },
-  {
-    project: "FinFix",
-    category: "Other",
-    role: "Mobile Developer",
-    roleColor: "purple",
-    projectType: "Bangkit Academy Capstone",
-    projectTypeColor: "green",
-    status: null,
-    statusColor: null,
-    tagline: "Mobile application for tracking income and expenses.",
-    desc: "Many people still struggle to record and track their expenses accurately, as they often rely solely on memory. Through this application, we hope to offer a practical solution that enables individuals and businesses to gain better financial control and achieve financial stability.",
-    tech: ["Kotlin", "Firebase"],
-    img: "images/logo.png",
-    github: "https://github.com/syxherr/FinanceTrackingCapstone.git",
-    link: null,
-  },
-];
 
 type CardContentProps = {
   p: Project;
@@ -280,6 +148,25 @@ function CardContent({ p, progressRef }: CardContentProps) {
 }
 export default function ProjectCarousel() {
   useScrollReveal();
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [error, setError] = useState(false);
+
+  // jalan sekali saat halaman dibuka
+  useEffect(() => {
+    fetch("/api/projects")
+      .then((res) => {
+        if (!res.ok) throw new Error();
+        return res.json();
+      })
+      .then((data) =>
+        setProjects(
+          // samakan nama kolom database dengan nama yang dipakai kartu
+          data.map((d: any) => ({ ...d, project: d.title, tagline: d.taglineEn, desc: d.descEn })),
+        ),
+      )
+      .catch(() => setError(true));
+  }, []);
+
   const [filter, setFilter] = useState("All");
   const [current, setCurrent] = useState(0);
   const prevRef = useRef<HTMLButtonElement>(null);
@@ -289,7 +176,7 @@ export default function ProjectCarousel() {
 
   const categories = useMemo(
     () => ["My Activity", "All", ...new Set(projects.map((p) => p.category))],
-    [],
+    [projects],
   );
 
   const list = useMemo(
@@ -297,7 +184,7 @@ export default function ProjectCarousel() {
       filter === "All"
         ? projects
         : projects.filter((p) => p.category === filter),
-    [filter],
+    [filter, projects],
   );
 
   const handleFilter = useCallback((cat: string) => {
@@ -312,6 +199,7 @@ export default function ProjectCarousel() {
         My <span>Projects</span>
       </h2>
       <div className={styles.project}>
+        {error && projects.length === 0 && <p role="alert">Failed to load projects.</p>}
         <div className={`${styles.filterRow} sr-top`}>
           {categories.map((cat) => (
             <button
@@ -341,7 +229,7 @@ export default function ProjectCarousel() {
               </button>
 
               <Swiper
-                key={filter}
+                key={`${filter}-${list.length}`}
                 modules={[Autoplay, Navigation]}
                 slidesPerView={1}
                 loop={false}
