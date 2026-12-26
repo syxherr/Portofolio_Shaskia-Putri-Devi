@@ -6,7 +6,6 @@ export default function useGitHubContributions(username: string) {
 
   useEffect(() => {
     let cancelled = false;
-    // API publik yang sama dipakai react-github-calendar, jadi tidak perlu token
     fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`)
       .then((res) => {
         if (!res.ok) throw new Error(String(res.status));

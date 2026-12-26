@@ -55,7 +55,6 @@ const TIMELINE_DATA: TimelineItem[] = [
 export default function Experience() {
   useScrollReveal();
 
-  // Penanda: sudah sampai ujung bawah timeline atau belum
   const timelineRef = useRef<HTMLOListElement>(null);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -116,7 +115,6 @@ export default function Experience() {
           </div>
         </aside>
 
-        {/* KANAN: timeline */}
         <ol className={styles.timeline} ref={timelineRef}>
           {TIMELINE_DATA.map((item, i) => {
             const [start, end] = item.date.split(' - ');

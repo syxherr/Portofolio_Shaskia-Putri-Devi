@@ -32,18 +32,16 @@ export default function Landing({ onContinue }: LandingProps) {
     }
   }, [step]);
 
-  // dulu ada "if (step !== 3) return;" di sini, sekarang dihapus
-  // jadi klik kapan aja (step berapapun) langsung trigger ini
   const handleClick = () => {
     setExiting(true);
     setTimeout(() => {
       onContinue();
-    }, 300); // dipercepat dari 3000ms, biar pas diklik langsung berasa responsif
+    }, 300); 
   };
 
   return (
     <div
-      onClick={handleClick} // <- dipindah ke sini, div PALING LUAR
+      onClick={handleClick}
       style={{
         width: "100%",
         height: "100vh",
@@ -53,10 +51,9 @@ export default function Landing({ onContinue }: LandingProps) {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        cursor: "pointer", // biar user tau ini bisa diklik dari awal
+        cursor: "pointer", 
       }}
     >
-      {/* Step -1: sekarang ikut bisa diklik karena ada di dalam div yang onClick-nya di luar */}
       {step === -1 && (
         <TextType
           text={["> Initializing...", "> Loading Projects..."]}

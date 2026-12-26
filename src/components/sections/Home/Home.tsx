@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import styles from "./Home.module.css";
 import TextType from "../../../styles/Animation/TextType/TextType";
 import MagicBento from "../../../ui/MagicBento/MagicBento";
@@ -9,6 +9,18 @@ import { AiOutlineLinkedin } from "react-icons/ai";
 import { FaGithub } from "react-icons/fa";
 
 const RESUME_URL = "/Shaskia%20Putri%20Devi_resume.pdf";
+const PHOTO_URL = "/images/profile2.webp";
+
+const KICKER_TEXT = ["Full-Stack Developer"];
+const BENTO_STYLE: CSSProperties = {
+  gridAutoRows: "auto",
+  gridTemplateRows: "auto minmax(130px, 1fr)",
+};
+const SOCIALS = [
+  { label: "Instagram", href: "https://instagram.com/shaskiapv", Icon: FaInstagram },
+  { label: "LinkedIn", href: "https://linkedin.com/in/shaskiapv", Icon: AiOutlineLinkedin },
+  { label: "GitHub", href: "https://github.com/syxherr", Icon: FaGithub },
+];
 
 function useIsMobile(breakpoint = 768) {
   const query = `(max-width: ${breakpoint}px)`;
@@ -65,7 +77,7 @@ function Kicker() {
       <TextType
         as="span"
         className={styles.textType}
-        text={["Full-Stack Developer"]}
+        text={KICKER_TEXT}
         typingSpeed={125}
         pauseDuration={2500}
         showCursor
@@ -84,7 +96,7 @@ function IntroParagraphs() {
         Informatics Engineering graduate from Universitas Teknologi Bandung with
         experience building web applications on both the frontend and the backend.
         Skilled in <span>React</span>, <span>TypeScript</span>, and <span>API
-        Development</span> with REST and gRPC.
+          Development</span> with REST and gRPC.
       </p>
       <p>
         Programming and design are my passion, and I want to turn that into my
@@ -100,34 +112,26 @@ function SocialLinks({ className }: { className?: string }) {
   return (
     <div className={className}>
       <p>Find Me On</p>
-
-      <a
-        href="https://instagram.com/shaskiapv"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Instagram"
-      >
-        <FaInstagram />
-      </a>
-
-      <a
-        href="https://linkedin.com/in/shaskiapv"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="LinkedIn"
-      >
-        <AiOutlineLinkedin />
-      </a>
-
-      <a
-        href="https://github.com/syxherr"
-        target="_blank"
-        rel="noreferrer"
-        aria-label="GitHub"
-      >
-        <FaGithub />
-      </a>
+      {SOCIALS.map(({ label, href, Icon }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+        >
+          <Icon />
+        </a>
+      ))}
     </div>
+  );
+}
+
+function DownloadCv() {
+  return (
+    <a href={RESUME_URL} target="_blank" download className="button type1 sr-left">
+      Download CV
+    </a>
   );
 }
 
@@ -169,11 +173,8 @@ function BandungTag({ small = false }: { small?: boolean }) {
         position: "absolute",
         top: small ? "10px" : "23px",
         left: small ? "10px" : "35px",
-        width: "auto",
         margin: 0,
         whiteSpace: "nowrap",
-        overflow: "hidden",
-        textOverflow: "ellipsis",
       }}
     >
       Bandung, ID
@@ -192,13 +193,13 @@ export default function Home() {
           <div className={styles.mTop}>
             <div className={styles.mPhoto}>
               <TiltedCard
-                imageSrc="/images/profile2.png"
+                imageSrc={PHOTO_URL}
                 altText="Shaskia"
                 captionText=""
                 containerWidth="175px"
-                containerHeight="176px"
+                containerHeight="100%"
                 imageWidth="175px"
-                imageHeight="176px"
+                imageHeight="100%"
                 rotateAmplitude={12}
                 scaleOnHover={1.03}
                 showMobileWarning={false}
@@ -225,14 +226,7 @@ export default function Home() {
 
             <div className={styles.mActions}>
               <SocialLinks className={styles.sosmed} />
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                download
-                className={`button type1 sr-left`}
-              >
-                Download CV
-              </a>
+              <DownloadCv />
             </div>
           </div>
         </div>
@@ -256,10 +250,7 @@ export default function Home() {
           spotlightRadius={300}
           clickEffect={false}
           textAutoHide={false}
-          style={{
-            gridAutoRows: "auto",
-            gridTemplateRows: "auto minmax(130px, 1fr)",
-          }}
+          style={BENTO_STYLE}
         />
       </div>
 
@@ -267,8 +258,8 @@ export default function Home() {
         <div className={styles.photoGroup}>
           <div className={styles.profileImg}>
             <TiltedCard
-              imageSrc="/images/profile2.png"
-              altText=" "
+              imageSrc={PHOTO_URL}
+              altText="Shaskia"
               captionText="scroll to check my work"
               containerHeight="289px"
               containerWidth="300px"
@@ -278,7 +269,7 @@ export default function Home() {
               scaleOnHover={1.05}
               showMobileWarning={false}
               showTooltip
-              displayOverlayContent={true}
+              displayOverlayContent
               overlayContent={<BandungTag />}
             />
           </div>
@@ -286,15 +277,8 @@ export default function Home() {
 
         <SocialLinks className={`${styles.sosmed} sr-bottom`} />
 
-        <a
-          href={RESUME_URL}
-          target="_blank"
-          download
-          className={`button type1 sr-left`}
-        >
-          Download CV
-        </a>
+        <DownloadCv />
       </div>
     </section>
   );
-}
+} 
