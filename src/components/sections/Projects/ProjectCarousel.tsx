@@ -207,7 +207,7 @@ export default function ProjectCarousel() {
           {categories.map((cat) => (
             <button
               key={cat}
-              className={`${styles.filterBtn} ${filter === cat ? styles.filterActive : ""}`}
+              className={`${styles.filterBtn} ${filter === cat ? styles.filterActive : ""} ${cat === "My Activity" ? styles.phoneOnly : ""}`}
               onClick={() => handleFilter(cat)}
             >
               {cat}

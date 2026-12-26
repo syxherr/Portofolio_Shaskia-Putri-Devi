@@ -13,6 +13,12 @@
   font-size: 1.6rem;
 }
 
+.footer { padding-top: 32px; padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 600px) {
+  .footer { flex-wrap: nowrap; } /* tombol tetap di kanan */
+}
+
 .upBtn {
   display: inline-flex;
   align-items: center;

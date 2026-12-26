@@ -1,8 +1,7 @@
-
 .experience {
   background: transparent;
   padding: 3.5rem;
-  
+
 }
 
 .titleWrap {
@@ -243,4 +242,25 @@
     height: 16px;
     box-shadow: 0 0 12px var(--main-color), 0 0 24px var(--main-color);
   }
+}
+
+
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cardRow p {
+  margin: 0;
+}
+
+.bullets {
+  margin-top: 14px;
+  padding-left: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9a9a9a;
 }

@@ -334,6 +334,11 @@ css
   padding-top: 1.5rem;
 }
 
+@media (min-width: 768px) {
+  .filterBtn.phoneOnly { display: none; } /* "My Activity" cuma di HP */
+}
+
+
 .navLeft,
 .navRight {
   padding: 4px 8px;

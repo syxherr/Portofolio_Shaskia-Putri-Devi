@@ -1,3 +1,4 @@
+'use client';
 import styles from './Footer.module.css';
 import { CornerRightUp } from 'lucide-react';
 import { goTo } from '../Header/Header';

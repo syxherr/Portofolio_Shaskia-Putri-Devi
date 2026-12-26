@@ -84,26 +84,26 @@ export default function Experience() {
           </div>
 
           <div className={`${styles.collegeCard} sr-bottom`}>
-            <p className={styles.cardLabel}>College</p>
+            <div className={styles.cardRow}>
+              <p className={styles.cardLabel}>College</p>
+              <p className={styles.date}>Sep 2021 - Aug 2025</p>
+            </div>
             <h3>Universitas Teknologi Bandung</h3>
-            <p className={styles.degree}>
-              <span>Bachelor</span> of Informatics Engineering
-            </p>
-            <p className={styles.date}>Sep 2021 - Aug 2025 | GPA 3.42/4.00</p>
-            <p className={styles.thesis}>
-              Thesis: <em>Pembangunan Aplikasi Finfix Untuk Pencatatan Keuangan Berbasis Android.</em>
-            </p>
-            <p className={styles.thesis}>
-              Relevant Courses: Web Development, Database, Algorithms, and Computer Networks.
-            </p>
+            <p className={styles.degree}>Bachelor of Informatics Engineering</p>
+            <p className={styles.date}>GPA 3.42/4.00</p>
+            <ul className={styles.bullets}>
+              <li>Thesis: Pembangunan Aplikasi Finfix Untuk Pencatatan Keuangan Berbasis Android.</li>
+              <li>Relevant Courses: Web Development, Database, Algorithms, and Computer Networks.</li>
+            </ul>
 
             <div className={styles.divider} />
 
-            <p className={styles.cardLabel}>Organization</p>
+            <div className={styles.cardRow}>
+              <p className={styles.cardLabel}>Organization</p>
+              <p className={styles.date}>Mar 2024 - Jan 2025</p>
+            </div>
             <p className={styles.orgName}>Informatics Engineering Student Association (HIMATIF)</p>
             <p className={styles.orgRole}>Creative Media Staff (KOMINFO)</p>
-            <p className={styles.date}>Mar 2024 - Jan 2025</p>
-
             <a
               href="Surat Keputusan.pdf"
               target="_blank"

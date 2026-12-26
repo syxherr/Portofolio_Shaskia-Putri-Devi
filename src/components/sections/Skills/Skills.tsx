@@ -45,6 +45,8 @@ import {
 } from 'react-icons/lu';
 import AnimatedList from '../../../ui/AnimatedList/AnimatedList';
 import styles from './Skills.module.css';
+import GitHubCard from '../Projects/GitHubCard';
+import GitLabCalendar from '../Projects/GitLabCalendar';
 
 type Skill = { name: string; icon?: IconType };
 type Group = { title: string; items: Skill[] };
@@ -167,7 +169,15 @@ export default function Skills() {
           />
         </TerminalCard>
 
-        <TerminalCard path="~/shas/skills">
+        <div className={styles.activity}><GitLabCalendar /></div>
+        <div className={styles.activity}><GitHubCard /></div>
+      </div>
+
+      <div className={`${styles.foundations} sr-bottom`}>
+          <div className={styles.foundHead}>
+            <h3>Tools</h3>
+            <p>The technologies and tools I work with</p>
+          </div>
           <div className={styles.groups}>
             {GROUPS.map((group, i) => (
               <div className={styles.group} key={group.title}>
@@ -183,7 +193,6 @@ export default function Skills() {
               </div>
             ))}
           </div>
-        </TerminalCard>
       </div>
     </section>
   );
