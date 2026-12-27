@@ -26,6 +26,8 @@
   gap: 60px;
   max-width: 1200px;
   margin: 0 auto;
+  
+  padding-top: 20px;
 }
 
 .left {
@@ -67,11 +69,11 @@
 .date {
   display: inline-block;
   margin-top: 14px;
-  padding: 6px 14px;
+  padding: 5px 15px;
   border-radius: 999px;
   background: rgba(167, 139, 250, 0.14);
   color: var(--main-color);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -251,6 +253,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  padding-bottom: 0.5rem;
 }
 
 .cardRow p {
@@ -263,4 +266,8 @@
   font-size: 14px;
   line-height: 1.5;
   color: #9a9a9a;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .degree { display: inline-block; margin-right: 12px; color: var(--main-color); }
 }

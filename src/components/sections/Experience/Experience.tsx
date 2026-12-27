@@ -66,6 +66,7 @@ export default function Experience() {
   useMotionValueEvent(scrollYProgress, 'change', (v) => setAtEnd(v > 0.60));
   return (
     <section className={styles.experience} id="experience">
+      <p className="lsLabel">&gt; ls ./experience</p>
       <div className={styles.layout}>
         <aside className={styles.left}>
           <div className={`${styles.titleWrap} sr-top`}>

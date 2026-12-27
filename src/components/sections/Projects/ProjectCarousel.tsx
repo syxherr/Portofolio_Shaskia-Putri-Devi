@@ -198,6 +198,7 @@ export default function ProjectCarousel() {
 
   return (
     <section className={styles.home} id="project">
+      <p className="lsLabel">&gt; ls ./projects</p>
       <h2 className="heading sr-top">
         My <span>Projects</span>
       </h2>

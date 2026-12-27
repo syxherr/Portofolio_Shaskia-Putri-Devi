@@ -243,3 +243,35 @@
         height: 300px;
     }
 }
+
+/* tirai pembuka */
+.curtain {
+  position: fixed;
+  inset: 0;               /* nutup seluruh layar */
+  z-index: 200;
+  display: grid;
+  place-items: center;    /* judul di tengah */
+  background: var(--main-color);
+  color: #0f0f0f;
+  font-size: 32px;
+  font-weight: 700;
+  pointer-events: none;   /* nggak ngehalangin klik */
+  animation: angkat 0.7s 0.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes angkat {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* buat yang matiin animasi di HP atau laptopnya */
+@media (prefers-reduced-motion: reduce) {
+  .curtain { display: none; }
+}
+
+@media (min-width: 992px) {
+  .page { max-width: 1440px; padding: 100px 130px 64px; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .page { padding: 100px 40px 65px; }
+}
