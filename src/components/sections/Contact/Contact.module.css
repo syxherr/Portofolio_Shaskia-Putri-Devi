@@ -181,3 +181,22 @@
     gap: 0;
   }
 }
+
+.contact {
+  min-height: auto;
+  padding: 64px 16px;
+}
+
+/* tombol salin email */
+.toRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.copyBtn {
+  padding: 4px 12px;
+  background: rgb(167 139 250 / 0.15);
+  border: 1px solid rgb(167 139 250 / 0.4);
+  border-radius: 99px;
+  color: var(--main-color);
+  font-size: 12px;
+  cursor: pointer;
+}
+.copyBtn:focus-visible { outline: 2px solid var(--main-color); }
+.contact { flex-direction: column; align-items: center; }

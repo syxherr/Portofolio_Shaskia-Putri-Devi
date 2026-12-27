@@ -10,6 +10,18 @@ export default function Contact() {
   });
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
+  const [copied, setCopied] = useState(false);
+
+const copyEmail = async () => {
+  try {
+    await navigator.clipboard.writeText("shaskiapdv@gmail.com"); // salin ke clipboard
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000); // balik jadi "Copy" setelah 2 detik
+  } catch {
+    // kalau browser nolak, emailnya masih kelihatan dan bisa disalin manual
+  }
+};
+
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -40,6 +52,7 @@ export default function Contact() {
 
   return (
     <section className={styles.contact} id="contact">
+      <p className="lsLabel">&gt; ls ./contact</p>
       <div className={styles.card}>
         <h2 className={styles.title}>
           Want to discuss further? <span className={styles.highlight}>Contact</span> me!
@@ -49,7 +62,12 @@ export default function Contact() {
           <div className={styles.row}>
             <div className={styles.inlineField}>
               <label className={styles.label}>To</label>
-              <div className={styles.toBadge}>shaskiapdv@gmail.com</div>
+              <div className={styles.toRow}>
+  <div className={styles.toBadge}>shaskiapdv@gmail.com</div>
+  <button type="button" className={styles.copyBtn} onClick={copyEmail}>
+    {copied ? "Copied!" : "Copy"}
+  </button>
+</div>
             </div>
 
             <div className={styles.inlineField}>
