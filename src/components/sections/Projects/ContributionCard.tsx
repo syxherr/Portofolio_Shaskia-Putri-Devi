@@ -1,5 +1,5 @@
-import { useInView, useReducedMotion } from "motion/react";
-import { useMemo, useRef, useState, type CSSProperties } from "react";
+import { animate, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import styles from "./ContributionCard.module.css";
 
 export type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 };
@@ -27,6 +27,19 @@ export default function ContributionCard({ label, linkLabel, href, days: allDays
   const inView = useInView(ref, { once: true, margin: "0px 0px -15% 0px" });
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<Day | null>(null);
+
+
+  const [shown, setShown] = useState(0);
+useEffect(() => {
+  if (!inView || reduce) return;
+  const anim = animate(0, total, {
+    duration: 2.5,
+    ease: "easeOut",
+    onUpdate: (v) => setShown(Math.round(v)),
+  });
+  return () => anim.stop();
+}, [inView, reduce, total]);
+
 
   const days = useMemo(() => allDays.slice(-weeks * 7), [allDays, weeks]);
   const dayIndex = useMemo(() => new Map(days.map((d, i) => [d.date, i])), [days]);
@@ -68,7 +81,7 @@ export default function ContributionCard({ label, linkLabel, href, days: allDays
         <div>
           <p className={styles.label}>{label}</p>
           <p className={styles.total}>
-            {total}
+            {reduce ? total : shown}
             <span className={styles.totalText}>contributions in the last year</span>
           </p>
         </div>
