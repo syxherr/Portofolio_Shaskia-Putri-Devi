@@ -31,6 +31,9 @@ function toggleTheme() {
 // Konfigurasi landing page
 const SHOW_LANDING = false;
 
+// set true untuk menampilkan tombol light mode lagi
+const SHOW_THEME_TOGGLE = false;
+
 export default function App() {
   const [showLanding, setShowLanding] = useState(() => {
     try {
@@ -110,14 +113,16 @@ export default function App() {
       <Footer />
 
       {/* Theme toggle */}
-      <button
-        type="button"
-        className="themeBtn"
-        onClick={toggleTheme}
-        aria-label="Toggle light mode"
-      >
-        ◐
-      </button>
+      {SHOW_THEME_TOGGLE && (
+        <button
+          type="button"
+          className="themeBtn"
+          onClick={toggleTheme}
+          aria-label="Toggle light mode"
+        >
+          ◐
+        </button>
+      )}
     </>
   );
 }

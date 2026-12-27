@@ -26,11 +26,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <script
+        {/* <script
           dangerouslySetInnerHTML={{
             __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}",
           }}
-        />
+        /> */}
         <div id="root">{children}</div>
       </body>
     </html>
