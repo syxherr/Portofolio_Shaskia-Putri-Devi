@@ -2,18 +2,25 @@
   display: flex;
   justify-content: center;
   background: transparent;
-  padding: 3.5rem;
+  min-height: auto;
+  padding: 64px 16px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact :global(.lsLabel) {
+  padding: 17px;
 }
 
 .card {
   width: 100%;
-  max-width: 700px;
-  padding: 5rem 3rem 0.5rem;
-  background: #141414;
   border: 1px solid #262626;
   border-radius: 2rem;
   align-items: center;
   justify-content: center;
+  max-width: 790px;
+  padding: 40px 48px 36px;
+  background: var(--second-bg-color);
 }
 
 .title {
@@ -34,11 +41,12 @@
 }
 
 .row {
-  display: flex;
   align-items: center;
-  gap: 4rem;
-  padding: 2rem 0;
-  border-bottom: 1px solid #262626;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 0;
+  border: 0;
 }
 
 .inlineField {
@@ -47,34 +55,39 @@
   gap: 1rem;
 }
 
-.field {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 2rem 0;
-  border-bottom: 1px solid #262626;
-}
-
-.messageField {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  padding: 2rem 0;
-  border-bottom: 1px solid #262626;
-}
-
 .label {
   font-size: 1.5rem;
   color: #9ca3af;
   white-space: nowrap;
 }
 
+.toRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .toBadge {
-  padding: 0.8rem 1.6rem;
-  background: rgba(167, 139, 250, 0.15);
   border-radius: 99px;
   font-size: 1.6rem;
   color: #a78bfa;
+  padding: 0;
+  background: none;
+}
+
+.copyBtn {
+  padding: 4px 12px;
+  background: rgb(167 139 250 / 0.15);
+  border: 1px solid rgb(167 139 250 / 0.4);
+  border-radius: 99px;
+  color: var(--main-color);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.copyBtn:focus-visible {
+  outline: 2px solid var(--main-color);
 }
 
 .plainInput,
@@ -91,6 +104,31 @@
 .plainInput::placeholder,
 .plainTextarea::placeholder {
   color: #6b7280;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid #262626;
+}
+
+.inlineField,
+.field {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 14px 0;
+  border-bottom: 1px solid #333338;
+}
+
+.messageField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid #262626;
 }
 
 .plainTextarea {
@@ -131,76 +169,14 @@
 }
 
 @media (max-width: 560px) {
-  .row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.6rem;
-  }
-}
-
-
-.contact {
-  align-items: flex-start;
-}
-
-.card {
-  max-width: 790px;
-  padding: 40px 48px 36px;
-  background: var(--second-bg-color);
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  padding: 0;
-  border: 0;
-}
-
-.inlineField,
-.field {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 8px;
-  padding: 14px 0;
-  border-bottom: 1px solid #333338;
-}
-
-.toBadge {
-  padding: 0;
-  background: none;
-}
-
-@media (max-width: 560px) {
   .card {
     padding: 24px 16px;
   }
 
   .row {
+    flex-direction: column;
+    align-items: flex-start;
     grid-template-columns: 1fr;
     gap: 0;
   }
-}
-
-.contact {
-  min-height: auto;
-  padding: 64px 16px;
-}
-
-/* tombol salin email */
-.toRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.copyBtn {
-  padding: 4px 12px;
-  background: rgb(167 139 250 / 0.15);
-  border: 1px solid rgb(167 139 250 / 0.4);
-  border-radius: 99px;
-  color: var(--main-color);
-  font-size: 12px;
-  cursor: pointer;
-}
-.copyBtn:focus-visible { outline: 2px solid var(--main-color); }
-.contact { flex-direction: column; align-items: center; }
-
-.contact :global(.lsLabel) {
-  padding: 15px;
 }

@@ -94,8 +94,8 @@ function CardContent({ p, progressRef }: CardContentProps) {
           <div className={styles.btnRow}>
             {SHOW_DETAIL && (
               <Link href={`/projects/${p.slug}`} className={`${styles.btn} ${styles.btnOutline}`}>
-                Detail
-              </Link>
+              Detail
+            </Link>
             )}
             {p.status === "On Progress" ? (
               <span
@@ -159,7 +159,6 @@ export default function ProjectCarousel() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [error, setError] = useState(false);
 
-  // jalan sekali saat halaman dibuka
   useEffect(() => {
     fetch("/api/projects")
       .then((res) => {
@@ -168,7 +167,6 @@ export default function ProjectCarousel() {
       })
       .then((data) =>
         setProjects(
-          // samakan nama kolom database dengan nama yang dipakai kartu
           data.map((d: any) => ({ ...d, project: d.title, tagline: d.taglineEn, desc: d.descEn })),
         ),
       )

@@ -26,11 +26,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        {/* <script
+        {/* light mode disembunyikan; aktifkan lagi bareng SHOW_THEME_TOGGLE di App.tsx
+        <script
           dangerouslySetInnerHTML={{
             __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}",
           }}
-        /> */}
+        />
+        */}
         <div id="root">{children}</div>
       </body>
     </html>

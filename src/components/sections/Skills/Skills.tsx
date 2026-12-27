@@ -51,7 +51,6 @@ import GitLabCalendar from '../Projects/GitLabCalendar';
 type Skill = { name: string; icon?: IconType };
 type Group = { title: string; items: Skill[] };
 
-// tambah/ubah skill
 const GROUPS: Group[] = [
   {
     title: 'Web foundations',

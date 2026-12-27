@@ -1,4 +1,3 @@
-
 import './styles/globals.css';
 import { useEffect, useState } from 'react';
 import Lenis from 'lenis';
@@ -17,18 +16,15 @@ import Landing from './components/sections/Landing/Landing';
 import ScrollIndicator from './styles/Animation/ScrollIndicator';
 import Particles from './styles/Animation/Particles/Particles';
 
-// ubah tema
 function toggleTheme() {
   const light = document.documentElement.classList.toggle('light');
 
   try {
     localStorage.setItem('theme', light ? 'light' : 'dark');
   } catch {
-    // Abaikan jika localStorage tidak tersedia
   }
 }
 
-// Konfigurasi landing page
 const SHOW_LANDING = false;
 
 // set true untuk menampilkan tombol light mode lagi
@@ -43,7 +39,6 @@ export default function App() {
     }
   });
 
-  // Smooth scrolling menggunakan Lenis
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
@@ -57,25 +52,21 @@ export default function App() {
     return () => lenis.destroy();
   }, []);
 
-  // Lanjut dari landing page
   const handleContinue = () => {
     try {
       localStorage.setItem('hasVisited', 'true');
     } catch {
-      // Tetap lanjut meskipun localStorage tidak tersedia
     }
 
     setShowLanding(false);
   };
 
-  // Tampilkan landing page jika diperlukan
   if (showLanding) {
     return <Landing onContinue={handleContinue} />;
   }
 
   return (
     <>
-      {/* Background particles */}
       <div
         style={{
           position: 'fixed',
@@ -94,13 +85,10 @@ export default function App() {
         />
       </div>
 
-      {/* Scroll indicator */}
       <ScrollIndicator />
 
-      {/* Header */}
       <Header />
 
-      {/* Main sections */}
       <main>
         <Home />
         <Experience />
@@ -109,10 +97,8 @@ export default function App() {
         <Contact />
       </main>
 
-      {/* Footer */}
       <Footer />
 
-      {/* Theme toggle */}
       {SHOW_THEME_TOGGLE && (
         <button
           type="button"

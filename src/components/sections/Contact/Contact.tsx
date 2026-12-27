@@ -12,15 +12,14 @@ export default function Contact() {
 
   const [copied, setCopied] = useState(false);
 
-const copyEmail = async () => {
-  try {
-    await navigator.clipboard.writeText("shaskiapdv@gmail.com"); // salin ke clipboard
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000); // balik jadi "Copy" setelah 2 detik
-  } catch {
-    // kalau browser nolak, emailnya masih kelihatan dan bisa disalin manual
-  }
-};
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("shaskiapdv@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+    }
+  };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -30,7 +29,7 @@ const copyEmail = async () => {
     e.preventDefault();
     setStatus("sending");
 
-        emailjs
+    emailjs
       .send(
         "service_cwp80n9",
         "template_tz5soj5",
@@ -63,11 +62,11 @@ const copyEmail = async () => {
             <div className={styles.inlineField}>
               <label className={styles.label}>To</label>
               <div className={styles.toRow}>
-  <div className={styles.toBadge}>shaskiapdv@gmail.com</div>
-  <button type="button" className={styles.copyBtn} onClick={copyEmail}>
-    {copied ? "Copied!" : "Copy"}
-  </button>
-</div>
+                <div className={styles.toBadge}>shaskiapdv@gmail.com</div>
+                <button type="button" className={styles.copyBtn} onClick={copyEmail}>
+                  {copied ? "Copied!" : "Copy"}
+                </button>
+              </div>
             </div>
 
             <div className={styles.inlineField}>
