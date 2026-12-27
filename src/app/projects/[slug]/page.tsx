@@ -5,9 +5,9 @@ import styles from "./page.module.css";
 import Footer from "../../../components/layout/Footer/Footer";
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params; // ambil nama project dari alamat
+  const { slug } = await params;
   const project = await prisma.project.findUnique({ where: { slug } });
-  if (!project) notFound(); // nggak ketemu -> halaman 404
+  if (!project) notFound();
 
   const shots = (list: string[]) =>
     list.length > 0 && (
@@ -20,15 +20,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-<div className={styles.curtain} aria-hidden="true">{project.title}</div>
-<main id="home" className={styles.page}>
+      <div className={styles.curtain} aria-hidden="true">{project.title}</div>
+      <main id="home" className={styles.page}>
         <Link href="/#project" className={styles.back}>← Back to projects</Link>
 
         <div className={styles.hero}>
           <div className={styles.head}>
             <h1 className={styles.title}>{project.title}</h1>
             <div className={styles.tags}>
-              {/* Set = buang label kembar, misalnya "UI/UX" dan "UI/UX" */}
               {[...new Set([project.role, project.category])].map((tag, i) => (
                 <span key={tag} className={`${styles.tag} ${i === 0 ? styles.tagBlue : styles.tagPurple}`}>{tag}</span>
               ))}
@@ -53,18 +52,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {project.img && <img src={project.img} alt={project.title} className={styles.cover} />}
 
         {project.problemEn && (
-  <div className={styles.story}>
-    <h2>The Struggle</h2>
-    <p>{project.problemEn}</p>
-  </div>
-)}
-{shots(project.screenshots.slice(0, 2))}
+          <div className={styles.story}>
+            <h2>The Struggle</h2>
+            <p>{project.problemEn}</p>
+          </div>
+        )}
+        {shots(project.screenshots.slice(0, 2))}
 
-<div className={styles.story}>
-  <h2>Overview</h2>
-  <p>{project.descEn}</p>
-</div>
-{shots(project.screenshots.slice(2))}
+        <div className={styles.story}>
+          <h2>Overview</h2>
+          <p>{project.descEn}</p>
+        </div>
+        {shots(project.screenshots.slice(2))}
 
 
         <div className={styles.links}>

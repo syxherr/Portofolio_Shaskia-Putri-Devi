@@ -123,7 +123,6 @@ useEffect(() => {
                   style={
                     {
                       "--o": d.level ? OPACITY[d.level] : 0.07,
-                      // animasi masuk dari minggu terbaru ke belakang
                       transitionDelay: reduce ? "0s" : `${((n - ci) * 0.012 + ri * 0.01).toFixed(3)}s`,
                     } as CSSProperties
                   }

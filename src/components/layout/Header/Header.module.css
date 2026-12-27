@@ -23,6 +23,18 @@
   padding: 0 8px;
 }
 
+.bar:global(.glass-surface--fallback),
+.mobileGlass:global(.glass-surface--fallback) {
+  background: rgb(15 15 18 / 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+
+.bar :global(.glass-surface__sheen),
+.mobileGlass :global(.glass-surface__sheen) {
+  display: none;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -73,9 +85,7 @@
   inset: 0;
   border-radius: 999px;
   background: var(--main-color);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 6px 16px -6px rgb(167 139 250 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 16px -6px rgb(167 139 250 / 0.55);
 }
 
 .linkText {
@@ -97,37 +107,6 @@
 .mobileMenu {
   margin-top: 8px;
   transform-origin: top;
-}
-
-.mobileList {
-  padding: 8px;
-  list-style: none;
-}
-
-.mobileLink {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 12px 16px;
-  border-radius: 16px;
-  font-size: 28px;
-  font-weight: 600;
-  color: #fff;
-}
-
-.mobileLinkActive {
-  background: var(--main-color);
-  color: #0f0f0f;
-}
-
-.mobileIndex {
-  font-size: 12px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.mobileLinkActive .mobileIndex {
-  color: rgba(15, 15, 15, 0.6);
 }
 
 .mobileGlass {
@@ -166,20 +145,9 @@
   .links {
     display: block;
   }
+
   .burger,
   .mobileMenu {
     display: none;
   }
-}
-
-.bar:global(.glass-surface--fallback),
-.mobileGlass:global(.glass-surface--fallback) {
-  background: rgb(15 15 18 / 0.55);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6);
-  backdrop-filter: blur(14px) saturate(1.6);
-}
-
-.bar :global(.glass-surface__sheen),
-.mobileGlass :global(.glass-surface__sheen) {
-  display: none;
 }

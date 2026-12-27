@@ -1,7 +1,21 @@
 .experience {
   background: transparent;
   padding: 3.5rem;
+}
 
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+.left {
+  position: sticky;
+  top: 110px;
 }
 
 .titleWrap {
@@ -19,39 +33,11 @@
   font-size: 40px;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  align-items: start;
-  gap: 60px;
-  max-width: 1200px;
-  margin: 0 auto;
-  
-  padding-top: 20px;
-}
-
-.left {
-  position: sticky;
-  top: 110px;
-}
-
-.kicker {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--main-color);
-}
-
 .collegeCard {
   background: var(--second-bg-color);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 24px;
   padding: 28px;
-}
-
-.cardLabel {
-  font-size: 14px;
-  color: #9a9a9a;
-  margin-bottom: 12px;
 }
 
 .collegeCard h3 {
@@ -60,10 +46,23 @@
   color: #edeef0;
 }
 
-.degree {
-  font-size: 16px;
-  color: #d0d0d0;
-  margin-top: 6px;
+.cardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 0.5rem;
+}
+
+.cardRow p {
+  margin: 0;
+}
+
+.cardLabel {
+  font-size: 14px;
+  color: #9a9a9a;
+  margin-bottom: 12px;
 }
 
 .date {
@@ -77,11 +76,18 @@
   font-weight: 600;
 }
 
-.thesis {
+.degree {
+  font-size: 16px;
+  color: #d0d0d0;
+  margin-top: 6px;
+}
+
+.bullets {
+  margin-top: 14px;
+  padding-left: 16px;
   font-size: 14px;
   line-height: 1.5;
   color: #9a9a9a;
-  margin-top: 14px;
 }
 
 .divider {
@@ -101,6 +107,26 @@
   font-size: 14px;
   color: var(--main-color);
   margin-top: 4px;
+}
+
+.certBtn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 8px 22px;
+  background: var(--main-color);
+  border-radius: 5px;
+  color: var(--second-bg-color);
+  letter-spacing: 0.05rem;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  transition: 0.5s ease;
+  box-shadow: 0 0 1rem var(--bg-color);
+}
+
+.certBtn:hover {
+  color: var(--text-color);
+  box-shadow: 0 0 1rem var(--main-color);
 }
 
 .timeline {
@@ -151,6 +177,11 @@
   color: #9a9a9a;
 }
 
+.presentHighlight {
+  color: var(--main-color);
+  font-weight: 700;
+}
+
 .role {
   font-size: 28px;
   font-weight: 700;
@@ -174,31 +205,6 @@
 .points li {
   line-height: 1.6;
   margin-bottom: 8px;
-}
-
-.presentHighlight {
-  color: var(--main-color);
-  font-weight: 700;
-}
-
-.certBtn {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 8px 22px;
-  background: var(--main-color);
-  border-radius: 5px;
-  color: var(--second-bg-color);
-  letter-spacing: 0.05rem;
-  font-size: 15px;
-  font-weight: 600;
-  text-align: center;
-  transition: 0.5s ease;
-  box-shadow: 0 0 1rem var(--bg-color);
-}
-
-.certBtn:hover {
-  color: var(--text-color);
-  box-shadow: 0 0 1rem var(--main-color);
 }
 
 @media (max-width: 991px) {
@@ -246,28 +252,10 @@
   }
 }
 
-
-.cardRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-bottom: 0.5rem;
-}
-
-.cardRow p {
-  margin: 0;
-}
-
-.bullets {
-  margin-top: 14px;
-  padding-left: 16px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #9a9a9a;
-}
-
 @media (min-width: 768px) and (max-width: 991px) {
-  .degree { display: inline-block; margin-right: 12px; color: var(--main-color); }
+  .degree {
+    display: inline-block;
+    margin-right: 12px;
+    color: var(--main-color);
+  }
 }

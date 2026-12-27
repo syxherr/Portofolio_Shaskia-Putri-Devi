@@ -1,277 +1,259 @@
-.page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 25px 64px;
-    font-size: 1.6rem;
-    line-height: 1.7;
-}
-
-/* HP dulu */
-.hero {
-    display: flex;
-    flex-direction: column;
-    margin-top: 24px;
-}
-
-.head {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.title {
-    font-size: 32px;
-    line-height: 1.2;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    order: -1;
-}
-
-/* di HP label ada di atas judul */
-.tag {
-    padding: 6px 14px;
-    border: 1px solid;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.tagBlue {
-    color: #60a5fa;
-    background: rgb(96 165 250 / 0.14);
-    border-color: rgb(96 165 250 / 0.4);
-}
-
-.tagPurple {
-    color: #a78bfa;
-    background: rgb(167 139 250 / 0.14);
-    border-color: rgb(167 139 250 / 0.4);
-}
-
-.tagline {
-    font-size: 16px;
-    line-height: 1.65;
-    color: #a1a1aa;
-}
-
-.info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px 16px;
-    margin-top: 15px;
-    padding-top: 15px;
-    border-top: 1px solid rgb(255 255 255 / 0.1);
-}
-
-.info dt {
-    font-size: 13px;
-    color: #a1a1aa;
-}
-
-.info dd {
-    font-size: 18px;
-    font-weight: 600;
-}
-
-.info a {
-    color: var(--main-color);
-}
-
-.wide {
-    grid-column: 1 / -1;
-}
-
-/* tablet */
-@media (min-width: 768px) {
-    .page {
-        padding-inline: 40px;
-    }
-
-    .title {
-        font-size: 44px;
-    }
-
-    .tagline {
-        font-size: 18px;
-    }
-}
-
-/* desktop: jadi dua kolom */
-@media (min-width: 992px) {
-    .hero {
-        display: grid;
-        grid-template-columns: 571fr 484fr;
-        gap: 31px;
-        padding-bottom: 35px;
-        border-bottom: 1px solid rgb(255 255 255 / 0.1);
-    }
-
-    .head {
-        gap: 15px;
-        align-self: start;
-    }
-
-    .title {
-        font-size: 56px;
-    }
-
-    .tags {
-        order: 0;
-    }
-
-    .info {
-        grid-template-columns: 1fr;
-        align-content: start;
-        margin: 0;
-        padding: 35px 0 0;
-        border: 0;
-    }
-
-    .info div {
-        padding: 5px 25px;
-    }
-}
-
-.page h2 {
-    font-size: 2rem;
-    color: var(--main-color);
-    margin: 3rem 0 0.5rem;
-}
-
-.image {
-    display: block;
-    width: 100%;
-    border-radius: 12px;
-    margin-top: 2rem;
-}
-
-.back,
-.links a {
-    color: var(--main-color);
-}
-
-.links {
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
-    margin-top: 3rem;
-}
-
-.page a:focus-visible {
-    outline: 2px solid var(--main-color);
-}
-
-
-/* gambar utama */
-.cover {
-    display: block;
-    width: 100%;
-    aspect-ratio: 340 / 220;
-    /* bentuk kotak di HP */
-    object-fit: contain;
-    /* gambar tampil utuh, nggak kepotong */
-    margin-top: 25px;
-    background: #18161f;
-    border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: 16px;
-}
-
-@media (min-width: 768px) {
-    .cover {
-        aspect-ratio: 754 / 400;
-    }
-}
-
-@media (min-width: 992px) {
-    .cover {
-        aspect-ratio: 1120 / 520;
-        margin-top: 35px;
-    }
-}
-
-.story {
-    margin-top: 32px;
-}
-
-.story h2 {
-    margin: 0 0 8px;
-    font-size: 20px;
-}
-
-.story p {
-    font-size: 15px;
-}
-
-.shots {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 32px;
-}
-
-.shots img {
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-    background: #18161f;
-    border: 1px solid rgb(255 255 255 / 0.1);
-    border-radius: 16px;
-}
-
-@media (min-width: 768px) {
-    .story {
-        display: grid;
-        grid-template-columns: 220px 1fr;
-        gap: 32px;
-        margin-top: 48px;
-    }
-
-    .story p {
-        font-size: 17px;
-    }
-
-    .shots {
-        grid-template-columns: 1fr 1fr;
-        margin-top: 48px;
-    }
-
-    .shots img {
-        height: 300px;
-    }
-}
-
-/* tirai pembuka */
 .curtain {
   position: fixed;
-  inset: 0;               /* nutup seluruh layar */
+  inset: 0;
   z-index: 200;
   display: grid;
-  place-items: center;    /* judul di tengah */
+  place-items: center;
   background: var(--main-color);
   color: #0f0f0f;
   font-size: 32px;
   font-weight: 700;
-  pointer-events: none;   /* nggak ngehalangin klik */
+  pointer-events: none;
   animation: angkat 0.7s 0.4s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 25px 64px;
+  font-size: 1.6rem;
+  line-height: 1.7;
+}
+
+.page h2 {
+  font-size: 2rem;
+  color: var(--main-color);
+  margin: 3rem 0 0.5rem;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--main-color);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  order: -1;
+}
+
+.tag {
+  padding: 6px 14px;
+  border: 1px solid;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.shots img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+  background: #18161f;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 16px;
+}
+
+.tagBlue {
+  color: #60a5fa;
+  background: rgb(96 165 250 / 0.14);
+  border-color: rgb(96 165 250 / 0.4);
+}
+
+.tagPurple {
+  color: #a78bfa;
+  background: rgb(167 139 250 / 0.14);
+  border-color: rgb(167 139 250 / 0.4);
+}
+
+.tagline {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #a1a1aa;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 16px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.info dt {
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.info dd {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.info a {
+  color: var(--main-color);
+}
+
+.back,
+.links a {
+  color: var(--main-color);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 340 / 220;
+  object-fit: contain;
+  margin-top: 25px;
+  background: #18161f;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 16px;
+}
+
+.story {
+  margin-top: 32px;
+}
+
+.story h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.story p {
+  font-size: 15px;
+}
+
+.links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-inline: 40px;
+  }
+
+  .title {
+    font-size: 44px;
+  }
+
+  .shots {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 48px;
+  }
+
+  .shots img {
+    height: 300px;
+  }
+
+  .tagline {
+    font-size: 18px;
+  }
+
+  .cover {
+    aspect-ratio: 754 / 400;
+  }
+
+  .story {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .story p {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 992px) {
+  .page {
+    max-width: 1440px;
+    padding: 100px 130px 64px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 571fr 484fr;
+    gap: 31px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  }
+
+  .head {
+    gap: 15px;
+    align-self: start;
+  }
+
+  .title {
+    font-size: 56px;
+  }
+
+  .tags {
+    order: 0;
+  }
+
+  .info {
+    grid-template-columns: 1fr;
+    align-content: start;
+    margin: 0;
+    padding: 35px 0 0;
+    border: 0;
+  }
+
+  .info div {
+    padding: 5px 25px;
+  }
+
+  .cover {
+    aspect-ratio: 1120 / 520;
+    margin-top: 35px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .page {
+    padding: 100px 40px 65px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
 }
 
 @keyframes angkat {
   to { transform: translateY(-100%); visibility: hidden; }
-}
-
-/* buat yang matiin animasi di HP atau laptopnya */
-@media (prefers-reduced-motion: reduce) {
-  .curtain { display: none; }
-}
-
-@media (min-width: 992px) {
-  .page { max-width: 1440px; padding: 100px 130px 64px; }
-}
-
-@media (min-width: 768px) and (max-width: 991px) {
-  .page { padding: 100px 40px 65px; }
 }
