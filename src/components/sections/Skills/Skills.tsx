@@ -173,11 +173,7 @@ export default function Skills() {
         <div className={styles.activity}><GitHubCard /></div>
       </div>
 
-      <div className={`${styles.foundations} sr-bottom`}>
-          <div className={styles.foundHead}>
-            <h3>Tools</h3>
-            <p>The technologies and tools I work with</p>
-          </div>
+      <TerminalCard path="~/shas/skills" className={`${styles.skillsCard} sr-bottom`}>
           <div className={styles.groups}>
             {GROUPS.map((group, i) => (
               <div className={styles.group} key={group.title}>
@@ -193,7 +189,7 @@ export default function Skills() {
               </div>
             ))}
           </div>
-      </div>
+      </TerminalCard>
     </section>
   );
 }

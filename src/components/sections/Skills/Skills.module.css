@@ -3,6 +3,7 @@
   background: transparent;
   padding-inline: max(var(--gutter), calc((100% - 1350px) / 2 + var(--gutter)));
   padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
 }
 
 .intro {
@@ -173,27 +174,109 @@
   }
 }
 
-.layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); align-items: stretch; }
-.foundations { margin-top: 18px; padding: 28px; background: #121214; border: 1px solid #26262a; border-radius: 20px; }
-.foundHead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-.foundHead h3 { font-size: 22px; }
-.foundHead p { font-size: 14px; color: #b4b4bb; }
-.groups { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
-.group { grid-column: span 2; }
-.group:nth-child(n + 4) { grid-column: span 3; }
-.chips { flex-direction: row; flex-wrap: wrap; }
+.layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  align-items: stretch;
+}
+
+.foundations {
+  margin-top: 18px;
+  padding: 28px;
+  background: #121214;
+  border: 1px solid #26262a;
+  border-radius: 20px;
+}
+
+.foundHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.foundHead h3 {
+  font-size: 22px;
+}
+
+.foundHead p {
+  font-size: 14px;
+  color: #b4b4bb;
+}
+
+.groups {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.group {
+  grid-column: span 2;
+}
+
+.group:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.chips {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
 
 @media (max-width: 991px) {
-  .layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .toolsCard { grid-row: span 2; }
-  .groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .group, .group:nth-child(n + 4) { grid-column: auto; }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .toolsCard {
+    grid-row: span 2;
+  }
+
+  .groups {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .group,
+  .group:nth-child(n + 4) {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 767px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .toolsCard { grid-row: auto; }
-  .activity { display: none; } /* di HP grafiknya ada di My Activity */
-  .foundations { padding: 16px; }
-  .groups { grid-template-columns: minmax(0, 1fr); }
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toolsCard {
+    grid-row: auto;
+  }
+
+  .activity {
+    display: none;
+  }
+
+  /* di HP grafiknya ada di My Activity */
+  .foundations {
+    padding: 16px;
+  }
+
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.layout {
+  gap: 10px;
+}
+
+/* jarak ke samping */
+.skillsCard {
+  margin-top: 13px;
+}
+
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .layout > .activity:nth-child(2) { order: 1; } /* GitLab pindah ke bawah */
 }
