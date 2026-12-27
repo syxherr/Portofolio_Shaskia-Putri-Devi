@@ -150,7 +150,7 @@ export default function Skills() {
   return (
     <section className={styles.skills} id="skills">
       <div className={`${styles.intro} sr-top`}>
-        <p className={styles.eyebrow}>&gt; ls ./skills</p>
+        <p className="lsLabel">&gt; ls ./skills</p>
         <h2 className="heading">Skills</h2>
         <p className={styles.lead}>The technologies and tools I work with</p>
       </div>

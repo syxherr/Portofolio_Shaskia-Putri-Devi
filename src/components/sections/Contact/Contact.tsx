@@ -52,7 +52,7 @@ const copyEmail = async () => {
 
   return (
     <section className={styles.contact} id="contact">
-      <p className="lsLabel">&gt; ls ./contact</p>
+      <p className="lsLabel sr-top">&gt; ls ./contact</p>
       <div className={styles.card}>
         <h2 className={styles.title}>
           Want to discuss further? <span className={styles.highlight}>Contact</span> me!

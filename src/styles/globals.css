@@ -87,7 +87,7 @@ span {
 .heading {
   text-align: center;
   font-size: 4.5rem;
-  margin: 1rem 0;
+  margin: 1.5rem 0;
 }
 
 @media (max-width: 991px) {
@@ -242,7 +242,7 @@ section#home {
   margin-bottom: 10px;
   text-align: center;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  font-size: 15px;
+  font-size: 17px;
   color: var(--main-color);
 }
 
@@ -255,6 +255,7 @@ section#home {
   section#skills     { padding-block: 50px 70px; }
   section#contact    { padding-block: 50px 60px; }
 }
+
 
 
 /* tablet: angka dari Figma */
