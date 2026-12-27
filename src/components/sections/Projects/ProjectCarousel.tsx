@@ -40,6 +40,9 @@ type CardContentProps = {
   progressRef: (el: HTMLDivElement | null) => void;
 };
 
+// set true untuk menampilkan tombol Detail lagi
+const SHOW_DETAIL = false;
+
 function CardContent({ p, progressRef }: CardContentProps) {
   return (
     <>
@@ -89,9 +92,11 @@ function CardContent({ p, progressRef }: CardContentProps) {
           ))}
         </div>
           <div className={styles.btnRow}>
-            <Link href={`/projects/${p.slug}`} className={`${styles.btn} ${styles.btnOutline}`}>
-              Detail
-            </Link>
+            {SHOW_DETAIL && (
+              <Link href={`/projects/${p.slug}`} className={`${styles.btn} ${styles.btnOutline}`}>
+                Detail
+              </Link>
+            )}
             {p.status === "On Progress" ? (
               <span
                 className={`${styles.btn} ${styles.btnDark} ${styles.btnDisabled}`}
@@ -198,7 +203,7 @@ export default function ProjectCarousel() {
 
   return (
     <section className={styles.home} id="project">
-      <p className="lsLabel">&gt; ls ./projects</p>
+      <p className="lsLabel sr-top">&gt; ls ./projects</p>
       <h2 className="heading sr-top">
         My <span>Projects</span>
       </h2>
