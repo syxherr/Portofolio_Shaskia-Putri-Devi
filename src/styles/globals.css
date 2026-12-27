@@ -19,7 +19,7 @@
   --bg-color: #0F0F0F;
   --second-bg-color: #1d1d1f;
   --text-color: #FFF;
-  --main-color: #a78bfa ;
+  --main-color: #a78bfa;
   --gutter: 12px;
 }
 
@@ -37,7 +37,7 @@ html {
 body {
   background: var(--bg-color);
   color: var(--text-color);
-  overflow-x: clip; 
+  overflow-x: clip;
 }
 
 section {
@@ -131,7 +131,7 @@ span {
 .button.type1 {
   color: var(--main-color);
   font-family: 'Inter', sans-serif;
-  
+
 }
 
 .button.type1::after,
@@ -168,4 +168,101 @@ span {
 .button.type1:hover::before {
   width: 100%;
   height: 100%;
+}
+
+/* teks berjalan */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 16px 0;
+  border-block: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: jalan 30s linear infinite;
+}
+
+.marqueeTrack p {
+  padding-right: 0.3em;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--main-color);
+}
+
+@keyframes jalan {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    animation: none;
+  }
+}
+
+/* light mode: warnanya dibalik otomatis */
+html.light {
+  filter: invert(1) hue-rotate(180deg);
+  background: var(--bg-color);
+}
+
+html.light img,
+html.light video {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+/* foto dibalik lagi biar normal */
+.themeBtn {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 150;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--main-color);
+  color: #0f0f0f;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+
+/* jarak antar section diseragamin */
+section[id] {
+  min-height: auto;     /* tinggi ngikutin isi */
+  padding-block: 48px;  /* atas dan bawah sama */
+}
+
+section#home {
+  padding-top: 96px;    /* biar nggak ketutup navbar */
+}.lsLabel {
+  margin-bottom: 10px;
+  text-align: center;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 20px;
+  color: var(--main-color);
+}
+
+/* desktop: angka dari Figma */
+@media (min-width: 992px) {
+  section[id] { padding-inline: max(24px, calc((100% - 1120px) / 2)); } /* 160px di layar 1440 */
+  section#home       { padding-block: 100px 50px; }
+  section#experience { padding-block: 50px 60px; }
+  section#project    { padding-block: 50px 70px; }
+  section#skills     { padding-block: 50px 70px; }
+  section#contact    { padding-block: 50px 60px; }
+}
+
+
+/* tablet: angka dari Figma */
+@media (min-width: 768px) and (max-width: 991px) {
+  section[id]        { padding-inline: 40px; }
+  section#home       { padding-block: 100px 5px; }
+  section#experience { padding-block: 50px 50px; }
+  section#project    { padding-block: 50px 50px; }
+  section#skills     { padding-block: 50px 50px; padding-inline: 50px; }
+  section#contact    { padding-block: 50px 50px; padding-inline: 85px; }
 }
