@@ -280,3 +280,23 @@
 @media (min-width: 768px) and (max-width: 991px) {
   .layout > .activity:nth-child(2) { order: 1; } /* GitLab pindah ke bawah */
 }
+
+/* tablet: list tools ngisi penuh tinggi kotak */
+@media (min-width: 768px) and (max-width: 991px) {
+  .toolsCard .cardBody {
+    position: relative;
+    flex: 1;
+    min-height: 340px;
+  }
+
+  .toolsCard :global(.animated-list) {
+    position: absolute;
+    inset: 20px;
+    width: auto;
+  }
+
+  .toolsCard :global(.animated-list__viewport) {
+    height: 100%;
+    max-height: none !important; /* nimpa maxHeight={300} dari props */
+  }
+}
