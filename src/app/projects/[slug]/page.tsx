@@ -20,7 +20,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <main id="home" className={styles.page}>
+<div className={styles.curtain} aria-hidden="true">{project.title}</div>
+<main id="home" className={styles.page}>
         <Link href="/#project" className={styles.back}>← Back to projects</Link>
 
         <div className={styles.hero}>

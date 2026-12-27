@@ -241,8 +241,8 @@ section#home {
 }.lsLabel {
   margin-bottom: 10px;
   text-align: center;
-  font-family: ui-monospace, Menlo, Consolas, monospace;
-  font-size: 20px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 15px;
   color: var(--main-color);
 }
 
