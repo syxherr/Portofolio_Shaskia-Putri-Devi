@@ -241,9 +241,13 @@ section#home {
 }.lsLabel {
   margin-bottom: 10px;
   text-align: center;
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 17px;
   color: var(--main-color);
+}
+
+.lsLabel,
+.lsLabel * {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
 
 /* desktop: angka dari Figma */
