@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import '../styles/globals.css';
 
-const title = 'Shaskia Putri Devi | Full-Stack Developer';
+const title = 'Shaskia Putri Devi | Portofolio';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://portofolio-shaskia.vercel.app'),
