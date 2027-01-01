@@ -16,6 +16,8 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import styles from "./ProjectCarousel.module.css";
 import useScrollReveal from '../../../hooks/useScrollReveal';
+import TextType from '../../../styles/Animation/TextType/TextType';
+import { motion } from 'motion/react';
 
 type Project = {
   slug: string;
@@ -201,10 +203,16 @@ export default function ProjectCarousel() {
 
   return (
     <section className={styles.home} id="project">
-      <p className="lsLabel sr-top">&gt; ls ./projects</p>
-      <h2 className="heading sr-top">
-        My <span>Projects</span>
-      </h2>
+      <TextType as="p" className="lsLabel" text="> ls ./projects" loop={false} startOnVisible typingSpeed={70} cursorCharacter="_" />
+      <motion.h2
+  className="heading"
+  initial={{ opacity: 0, y: -40, filter: 'blur(10px)' }}
+  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.8, ease: 'easeOut' }}
+>
+  My <span>Projects</span>
+</motion.h2>
       <div className={styles.project}>
         {error && projects.length === 0 && <p role="alert">Failed to load projects.</p>}
         <div className={`${styles.filterRow} sr-top`}>

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import ContributionCard, { type Day } from "./ContributionCard";
 import raw from "../../../data/gitlab-calendar.json";
 
@@ -24,12 +24,13 @@ function buildYear(): Day[] {
   return result;
 }
 
-export default function GitLabCalendar({ weeks }: { weeks?: number }) {
+export default function GitLabCalendar({ weeks, tabs }: { weeks?: number; tabs?: ReactNode }) {
   const days = useMemo(() => buildYear(), []);
   const total = useMemo(() => days.reduce((sum, d) => sum + d.count, 0), [days]);
 
   return (
     <ContributionCard
+    tabs={tabs}
     weeks={weeks}
       label="GitLab activity"
       linkLabel="GitLab"

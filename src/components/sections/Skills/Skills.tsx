@@ -43,10 +43,12 @@ import {
   LuWorkflow,
   LuShieldCheck,
 } from 'react-icons/lu';
+import { ChevronsLeftRight } from 'lucide-react';
 import AnimatedList from '../../../ui/AnimatedList/AnimatedList';
 import styles from './Skills.module.css';
 import GitHubCard from '../Projects/GitHubCard';
 import GitLabCalendar from '../Projects/GitLabCalendar';
+import TextType from '../../../styles/Animation/TextType/TextType';
 
 type Skill = { name: string; icon?: IconType };
 type Group = { title: string; items: Skill[] };
@@ -147,10 +149,28 @@ function Chip({ name, icon: Icon }: Skill) {
 
 export default function Skills() {
   const [tab, setTab] = useState<'GitLab' | 'GitHub'>('GitLab');
+
+  const tabs = (
+    <div className={styles.tabs}>
+      {(['GitLab', 'GitHub'] as const).map((name) => (
+        <button
+          key={name}
+          type="button"
+          className={styles.tab}
+          aria-pressed={tab === name}
+          onClick={() => setTab(name)}
+        >
+          {name}
+          <ChevronsLeftRight size={17} strokeWidth={2.25} aria-hidden />
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <section className={styles.skills} id="skills">
       <div className={`${styles.intro} sr-top`}>
-        <p className="lsLabel">&gt; ls ./skills</p>
+        <TextType as="p" className="lsLabel" text="> ls ./skills" loop={false} startOnVisible typingSpeed={70} cursorCharacter="_" />
         <h2 className="heading">Skills</h2>
         <p className={styles.lead}>The technologies and tools I work with</p>
       </div>
@@ -170,22 +190,9 @@ export default function Skills() {
         </TerminalCard>
 
         <div className={styles.activity}>
-  <div className={styles.tabs}>
-    {(['GitLab', 'GitHub'] as const).map((name) => (
-      <button
-        key={name}
-        type="button"
-        className={styles.tab}
-        aria-pressed={tab === name}
-        onClick={() => setTab(name)}
-      >
-        {name}
-      </button>
-    ))}
-  </div>
-  <div className={styles.panel} hidden={tab !== 'GitLab'}><GitLabCalendar weeks={52} /></div>
-  <div className={styles.panel} hidden={tab !== 'GitHub'}><GitHubCard weeks={52} /></div>
-</div>
+          <div className={styles.panel} hidden={tab !== 'GitLab'}><GitLabCalendar tabs={tabs} /></div>
+          <div className={styles.panel} hidden={tab !== 'GitHub'}><GitHubCard tabs={tabs} /></div>
+        </div>
       </div>
 
       <TerminalCard path="~/shas/skills" className={`${styles.skillsCard} sr-bottom`}>

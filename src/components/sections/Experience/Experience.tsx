@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import useScrollReveal from '../../../hooks/useScrollReveal';
 import styles from './Experience.module.css';
+import TextType from '../../../styles/Animation/TextType/TextType';
 
 type TimelineItem = {
   tag: string;
@@ -66,7 +67,7 @@ export default function Experience() {
   useMotionValueEvent(scrollYProgress, 'change', (v) => setAtEnd(v > 0.60));
   return (
     <section className={styles.experience} id="experience">
-      <p className="lsLabel sr-top">&gt; ls ./experience</p>
+      <TextType as="p" className="lsLabel" text="> ls ./experience" loop={false} startOnVisible typingSpeed={70} cursorCharacter="_" />
       <div className={styles.layout}>
         <aside className={styles.left}>
           <div className={`${styles.titleWrap} sr-top`}>

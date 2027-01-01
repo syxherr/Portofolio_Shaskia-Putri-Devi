@@ -2,8 +2,8 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  padding: 40px 48px;
+  gap: 16px;
+  padding: 3.5rem; /* ini padding kartunya */
   background: #16141c;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 28px;
@@ -11,7 +11,7 @@
 
 .top {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
@@ -24,7 +24,7 @@
 
 .total {
   margin-top: 10px;
-  font-size: 64px;
+  font-size: 48px;
   font-weight: 700;
   line-height: 1;
   color: #fff;
@@ -52,8 +52,38 @@
   color: var(--main-color);
 }
 
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.nav p {
+  margin-left: 6px;
+}
+
+.navButton {
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.navButton:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
 .graph {
+  display: block;
   width: 100%;
+  height: auto;
   overflow: visible;
 }
 
@@ -63,7 +93,7 @@
 
 .month {
   fill: rgba(255, 255, 255, 0.5);
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .cell {

@@ -1,6 +1,7 @@
 import { useState, ChangeEvent, FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import styles from "./Contact.module.css";
+import TextType from '../../../styles/Animation/TextType/TextType';
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -51,7 +52,7 @@ export default function Contact() {
 
   return (
     <section className={styles.contact} id="contact">
-      <p className="lsLabel sr-top">&gt; ls ./contact</p>
+      <TextType as="p" className="lsLabel" text="> ls ./contact" loop={false} startOnVisible typingSpeed={70} cursorCharacter="_" />
       <div className={styles.card}>
         <h2 className={styles.title}>
           Want to discuss further? <span className={styles.highlight}>Contact</span> me!

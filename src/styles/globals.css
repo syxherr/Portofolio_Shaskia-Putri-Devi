@@ -267,3 +267,9 @@ section#home {
   section#skills     { padding-block: 50px 50px; padding-inline: 50px; }
   section#contact    { padding-block: 50px 50px; padding-inline: 85px; }
 }
+
+.lsLabel.text-type {
+  display: block;
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+}
