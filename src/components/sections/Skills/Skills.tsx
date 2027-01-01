@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { IconType } from 'react-icons';
 import {
   FaJs,
@@ -146,6 +146,7 @@ function Chip({ name, icon: Icon }: Skill) {
 }
 
 export default function Skills() {
+  const [tab, setTab] = useState<'GitLab' | 'GitHub'>('GitLab');
   return (
     <section className={styles.skills} id="skills">
       <div className={`${styles.intro} sr-top`}>
@@ -168,8 +169,23 @@ export default function Skills() {
           />
         </TerminalCard>
 
-        <div className={styles.activity}><GitLabCalendar /></div>
-        <div className={styles.activity}><GitHubCard /></div>
+        <div className={styles.activity}>
+  <div className={styles.tabs}>
+    {(['GitLab', 'GitHub'] as const).map((name) => (
+      <button
+        key={name}
+        type="button"
+        className={styles.tab}
+        aria-pressed={tab === name}
+        onClick={() => setTab(name)}
+      >
+        {name}
+      </button>
+    ))}
+  </div>
+  <div className={styles.panel} hidden={tab !== 'GitLab'}><GitLabCalendar weeks={52} /></div>
+  <div className={styles.panel} hidden={tab !== 'GitHub'}><GitHubCard weeks={52} /></div>
+</div>
       </div>
 
       <TerminalCard path="~/shas/skills" className={`${styles.skillsCard} sr-bottom`}>

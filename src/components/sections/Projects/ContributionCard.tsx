@@ -42,6 +42,7 @@ useEffect(() => {
 
 
   const days = useMemo(() => allDays.slice(-weeks * 7), [allDays, weeks]);
+  const last30 = useMemo(() => allDays.slice(-30).reduce((sum, d) => sum + d.count, 0), [allDays]);
   const dayIndex = useMemo(() => new Map(days.map((d, i) => [d.date, i])), [days]);
 
   const columns = useMemo(() => {
@@ -135,7 +136,7 @@ useEffect(() => {
         <p className={styles.hint} aria-live="polite">
           {hover
             ? `${hover.count === 0 ? "No" : hover.count} contribution${hover.count === 1 ? "" : "s"} · ${dayLabel(hover.date)}`
-            : "Hover a day for details"}
+            : `${last30} in the last 30 days`}
         </p>
       </div>
     </div>

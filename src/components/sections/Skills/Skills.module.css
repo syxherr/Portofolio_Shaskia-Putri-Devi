@@ -108,9 +108,41 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
   align-items: stretch;
   gap: 10px;
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.tab {
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 14px;
+  color: #b4b4bb;
+  background: #17151d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tab[aria-pressed='true'] {
+  color: #111;
+  background: var(--main-color);
+}
+
+.panel:not([hidden]) {
+  display: flex;
+  flex: 1;
 }
 
 .toolsCard :global(.animated-list__title) {
@@ -172,11 +204,7 @@
 
 @media (max-width: 991px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .toolsCard {
-    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .groups {
@@ -208,9 +236,6 @@
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
-  .layout > .activity:nth-child(2) {
-    order: 1;
-  }
 
   .toolsCard .cardBody {
     position: relative;

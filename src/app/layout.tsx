@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
+      <body suppressHydrationWarning>
         {/* light mode disembunyikan; aktifkan lagi bareng SHOW_THEME_TOGGLE di App.tsx
         <script
           dangerouslySetInnerHTML={{

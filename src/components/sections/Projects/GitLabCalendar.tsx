@@ -24,12 +24,13 @@ function buildYear(): Day[] {
   return result;
 }
 
-export default function GitLabCalendar() {
+export default function GitLabCalendar({ weeks }: { weeks?: number }) {
   const days = useMemo(() => buildYear(), []);
   const total = useMemo(() => days.reduce((sum, d) => sum + d.count, 0), [days]);
 
   return (
     <ContributionCard
+    weeks={weeks}
       label="GitLab activity"
       linkLabel="GitLab"
       href="https://gitlab.com/syxherr"
