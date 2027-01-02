@@ -65,6 +65,18 @@ export default function Experience() {
   });
 
   useMotionValueEvent(scrollYProgress, 'change', (v) => setAtEnd(v > 0.60));
+
+const { scrollYProgress: lineProgress } = useScroll({
+  target: timelineRef,
+  offset: ['start 0.85', 'end 0.85'],
+});
+
+useMotionValueEvent(lineProgress, 'change', (v) => {
+  const el = timelineRef.current;
+  if (el && v > Number(el.style.getPropertyValue('--grow'))) {
+    el.style.setProperty('--grow', String(v));
+  }
+});
   return (
     <section className={styles.experience} id="experience">
       <TextType as="p" className="lsLabel" text="> ls ./experience" loop={false} startOnVisible typingSpeed={70} cursorCharacter="_" />
@@ -124,7 +136,12 @@ export default function Experience() {
 
             return (
               <li className={styles.item} key={i}>
-                <span className={styles.dot} />
+                <motion.span
+  className={styles.dot}
+  initial={{ scale: 0 }}
+  whileInView={{ scale: 1 }}
+  viewport={{ once: true, margin: '0px 0px -15% 0px' }} 
+/>
                 <div className={`${styles.card} sr-right`}>
                   <p className={styles.meta}>
                     <span>{item.tag}</span> | {start} -{' '}

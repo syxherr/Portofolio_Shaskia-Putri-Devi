@@ -1,13 +1,12 @@
 .experience {
   background: transparent;
-  padding: 3.5rem;
 }
 
 .layout {
   display: grid;
   grid-template-columns: 1fr 2fr;
   align-items: start;
-  gap: 60px;
+  gap: 27px;
   max-width: 1200px;
   margin: 0 auto;
   padding-top: 20px;
@@ -143,6 +142,7 @@
   left: 6px;
   width: 5px;
   background-color: var(--main-color);
+  border-radius: 100px;
 }
 
 .item {
@@ -156,7 +156,7 @@
 
 .dot {
   position: absolute;
-  top: 170px;
+  top: 66px;
   left: -48px;
   width: 25px;
   height: 25px;
@@ -244,7 +244,7 @@
   }
 
   .dot {
-    top: 20px;
+    top: 72px;
     left: -28px;
     width: 16px;
     height: 16px;
@@ -258,4 +258,10 @@
     margin-right: 12px;
     color: var(--main-color);
   }
+}
+
+/* animasi timeline: panjang garis ngikutin --grow */
+.timeline::before {
+  clip-path: inset(0 0 calc((1 - var(--grow, 0)) * 100%) 0 round 99px);
+  transition: clip-path 0.2s;
 }
