@@ -9,6 +9,7 @@ import {
   FaFigma,
   FaCodeBranch,
   FaGithub,
+  FaGitlab,
   FaMicrosoft,
   FaLinux,
 } from 'react-icons/fa';
@@ -43,7 +44,6 @@ import {
   LuWorkflow,
   LuShieldCheck,
 } from 'react-icons/lu';
-import { ChevronsLeftRight } from 'lucide-react';
 import AnimatedList from '../../../ui/AnimatedList/AnimatedList';
 import styles from './Skills.module.css';
 import GitHubCard from '../Projects/GitHubCard';
@@ -148,11 +148,11 @@ function Chip({ name, icon: Icon }: Skill) {
 }
 
 export default function Skills() {
-  const [tab, setTab] = useState<'GitLab' | 'GitHub'>('GitLab');
+  const [tab, setTab] = useState<'GitLab' | 'GitHub'>('GitHub');
 
   const tabs = (
     <div className={styles.tabs}>
-      {(['GitLab', 'GitHub'] as const).map((name) => (
+      {(['GitHub', 'GitLab'] as const).map((name) => (
         <button
           key={name}
           type="button"
@@ -161,7 +161,7 @@ export default function Skills() {
           onClick={() => setTab(name)}
         >
           {name}
-          <ChevronsLeftRight size={17} strokeWidth={2.25} aria-hidden />
+          {name === 'GitHub' ? <FaGithub size={17} aria-hidden /> : <FaGitlab size={17} aria-hidden />}
         </button>
       ))}
     </div>
